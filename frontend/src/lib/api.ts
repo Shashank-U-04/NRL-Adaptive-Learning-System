@@ -1,5 +1,5 @@
 /**
- * NRL Adaptive Learning System — API Client
+ * CyberOps — API Client
  *
  * Auth contract:
  *  - Every authenticated request attaches the current Supabase access token.

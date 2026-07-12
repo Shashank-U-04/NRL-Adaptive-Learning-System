@@ -1,9 +1,9 @@
-# NRL - One-shot Windows dev setup. Idempotent; safe to re-run.
+# CyberOps - One-shot Windows dev setup. Idempotent; safe to re-run.
 
 $ErrorActionPreference = "Stop"
 
 Write-Host "================================================="
-Write-Host " NRL Adaptive Learning - local dev setup (Windows)"
+Write-Host " CyberOps - local dev setup (Windows)"
 Write-Host "================================================="
 
 $root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
@@ -49,9 +49,8 @@ if (-not (Test-Path "$root\.env")) {
 Write-Host ""
 Write-Host "Setup complete."
 Write-Host ""
-Write-Host "Next:"
-Write-Host "  1. Start Ollama in a separate terminal:   ollama serve"
-Write-Host "  2. Seed the database (one time):"
+Write-Host "Next (see CONNECT.md to provision Supabase + Postgres first):"
+Write-Host "  1. Seed the database (one time):"
 Write-Host "       `$env:PYTHONPATH = '$root'"
 Write-Host "       & '$pythonExe' -m backend.seed"
-Write-Host "  3. Run frontend + backend together:       .\scripts\run-dev.ps1"
+Write-Host "  2. Run frontend + backend together:       .\scripts\run-dev.ps1"

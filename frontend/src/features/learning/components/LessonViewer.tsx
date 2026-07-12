@@ -27,23 +27,23 @@ export default function LessonViewer({ lesson, onComplete, onBack }: LessonViewe
     <div className="max-w-4xl mx-auto space-y-12 pb-20">
       {/* Header */}
       <div className="space-y-6">
-        <button 
+        <button
           onClick={onBack}
-          className="text-slate-500 hover:text-indigo-400 transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest"
+          className="text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest"
         >
           <ChevronLeft className="w-4 h-4" /> Back to Module
         </button>
-        
+
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-            <BookOpen className="w-6 h-6 text-indigo-400" />
+            <BookOpen className="w-6 h-6 text-indigo-600" />
           </div>
-          <h1 className="text-3xl font-bold text-white">{lesson.title}</h1>
+          <h1 className="text-3xl font-bold text-slate-900">{lesson.title}</h1>
         </div>
       </div>
 
       {/* Progress Bar (Floating) */}
-      <div className="sticky top-24 z-20 h-1.5 w-full bg-slate-900 rounded-full overflow-hidden border border-slate-800 shadow-lg">
+      <div className="sticky top-24 z-20 h-1.5 w-full bg-slate-200 rounded-full overflow-hidden border border-black/[0.06] shadow-sm">
         <motion.div 
           initial={{ width: 0 }}
           animate={{ width: `${(completedCheckpoints.size / Math.max(1, lesson.checkpoints.length)) * 100}%` }}
@@ -53,13 +53,13 @@ export default function LessonViewer({ lesson, onComplete, onBack }: LessonViewe
 
       {/* Content Sections */}
       <div className="space-y-12">
-        <div className="prose prose-invert prose-slate max-w-none">
+        <div className="prose prose-slate max-w-none">
           {/* Simple markdown parsing for headers and paragraphs */}
           {lesson.content.split('\n').map((line, i) => {
-            if (line.startsWith('# ')) return <h1 key={i} className="text-4xl font-black mb-8 mt-12">{line.replace('# ', '')}</h1>;
-            if (line.startsWith('## ')) return <h2 key={i} className="text-2xl font-bold mb-6 mt-10 text-indigo-100">{line.replace('## ', '')}</h2>;
+            if (line.startsWith('# ')) return <h1 key={i} className="text-4xl font-black mb-8 mt-12 text-slate-900">{line.replace('# ', '')}</h1>;
+            if (line.startsWith('## ')) return <h2 key={i} className="text-2xl font-bold mb-6 mt-10 text-indigo-700">{line.replace('## ', '')}</h2>;
             if (line.trim() === '') return <br key={i} />;
-            return <p key={i} className="text-lg text-slate-300 leading-relaxed mb-6">{line}</p>;
+            return <p key={i} className="text-lg text-slate-600 leading-relaxed mb-6">{line}</p>;
           })}
         </div>
 
@@ -69,9 +69,9 @@ export default function LessonViewer({ lesson, onComplete, onBack }: LessonViewe
         ))}
 
         {/* Checkpoints */}
-        <div className="space-y-8 pt-8 border-t border-slate-800">
-          <h3 className="text-xl font-bold text-white flex items-center gap-3">
-            <span className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs text-slate-500 border border-slate-700">
+        <div className="space-y-8 pt-8 border-t border-black/5">
+          <h3 className="text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs text-slate-500 border border-black/[0.06]">
               {lesson.checkpoints.length}
             </span>
             Knowledge Checkpoints

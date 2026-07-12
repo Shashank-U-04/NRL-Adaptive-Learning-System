@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   Zap,
   BarChart3,
@@ -18,60 +18,60 @@ import {
 
 const features = [
   {
-    icon: Brain,
-    title: "AI Adaptation",
+    icon: Bug,
+    title: "Virtual Sandbox Labs",
     description:
-      "Our Deep Q-Network engine observes every response and reshapes question difficulty in real-time, keeping you inside your optimal learning zone.",
-    tag: "RL-powered",
+      "Practise real attacks — SQL injection, XSS, auth bypass, recon — against safe, fully simulated targets in your browser. Capture the flag, no setup, no risk.",
+    tag: "Hands-on",
     highlight: true,
   },
   {
-    icon: Zap,
-    title: "Gamification",
+    icon: Brain,
+    title: "Adaptive Learning",
     description:
-      "Streaks, XP, leaderboards, and instant explanations keep engagement high and make progress feel tangible every session.",
-    tag: "Engagement",
+      "Lessons and quizzes that adjust to your pace in real time — you spend more time where it's hard and less where it's easy.",
+    tag: "Personalised",
     highlight: false,
   },
   {
     icon: BarChart3,
-    title: "Real Analytics",
+    title: "Progress Analytics",
     description:
-      "Track accuracy trends, topic mastery curves, and weak-spot heatmaps. Know exactly where to focus before your next session.",
+      "Accuracy trends, topic mastery, and weak-spot detection show exactly what to practise next — updated after every session.",
     tag: "Insights",
     highlight: false,
   },
 ];
 
 const topics = [
-  { label: "Networking", icon: Globe },
   { label: "Web Security", icon: Shield },
+  { label: "Network Security", icon: Globe },
   { label: "Cryptography", icon: Lock },
-  { label: "System Security", icon: Layers },
+  { label: "Auth & IAM", icon: Layers },
   { label: "Ethical Hacking", icon: Bug },
-  { label: "Forensics", icon: Database },
+  { label: "Secure Coding", icon: Database },
 ];
 
 const steps = [
   {
     step: "01",
-    title: "Pick a topic",
-    desc: "Choose from 52 cybersecurity topics or let the AI recommend the best starting point for your current level.",
+    title: "Learn the concept",
+    desc: "Short, focused lessons on how each vulnerability class actually works — and how attackers exploit it.",
   },
   {
     step: "02",
-    title: "Answer questions",
-    desc: "The DQN agent selects optimal difficulty. Every answer triggers a real-time state update.",
+    title: "Do it in a sandbox",
+    desc: "Jump into a virtual lab and perform the attack yourself against a safe, simulated target. Capture the flag to prove it.",
   },
   {
     step: "03",
-    title: "The engine adapts",
-    desc: "Based on streaks, accuracy, and engagement, the system reshapes the next question before you even submit.",
+    title: "The path adapts",
+    desc: "Based on your accuracy and streaks, the engine reshapes difficulty and points you at your weak spots.",
   },
   {
     step: "04",
-    title: "Track mastery",
-    desc: "Detailed analytics show topic curves, weak spots, and projected growth — updated after every session.",
+    title: "Track your mastery",
+    desc: "Analytics show topic curves, weak areas, and progress over time — so you always know what to practise next.",
   },
 ];
 
@@ -89,6 +89,15 @@ const itemUp = {
 };
 
 export default function LandingPage() {
+  // Scroll-linked parallax for the hero background layers.
+  const { scrollY } = useScroll();
+  const yMesh = useTransform(scrollY, [0, 700], [0, 140]);
+  const yAurora = useTransform(scrollY, [0, 700], [0, 90]);
+  const yGrid = useTransform(scrollY, [0, 700], [0, 45]);
+  const yOrb = useTransform(scrollY, [0, 700], [0, 220]);
+  const heroLift = useTransform(scrollY, [0, 500], [0, -60]);
+  const heroFade = useTransform(scrollY, [0, 420], [1, 0]);
+
   return (
     <div style={{ background: "var(--bg)", color: "var(--text)", minHeight: "100vh" }}>
       {/* ── Sticky nav (light glass) ───────────────────── */}
@@ -96,20 +105,29 @@ export default function LandingPage() {
         initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="liquid-nav"
         style={{
-          position: "sticky",
-          top: 0,
+          position: "fixed",
+          top: 14,
+          left: 0,
+          right: 0,
           zIndex: 50,
-          height: 64,
+          margin: "0 auto",
+          maxWidth: 1080,
+          width: "calc(100% - 28px)",
+          height: 60,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 32px",
-          background: "rgba(255,255,255,0.85)",
-          borderBottom: "1px solid var(--line)",
-          backdropFilter: "blur(18px)",
-          WebkitBackdropFilter: "blur(18px)",
-          boxShadow: "0 1px 0 rgba(15,23,42,0.04), 0 6px 24px -16px rgba(15,23,42,0.12)",
+          padding: "0 12px 0 20px",
+          borderRadius: 999,
+          background:
+            "linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.34) 55%, rgba(255,255,255,0.42) 100%)",
+          border: "1px solid rgba(255,255,255,0.55)",
+          backdropFilter: "blur(26px) saturate(185%)",
+          WebkitBackdropFilter: "blur(26px) saturate(185%)",
+          boxShadow:
+            "inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 2px rgba(255,255,255,0.25), inset 0 0 0 1px rgba(255,255,255,0.12), 0 14px 44px -14px rgba(70,60,150,0.40), 0 3px 10px -4px rgba(70,60,150,0.18)",
         }}
       >
         {/* Brand */}
@@ -127,18 +145,18 @@ export default function LandingPage() {
                 fontSize: 15,
                 fontWeight: 700,
                 color: "#fff",
-                boxShadow: "0 6px 18px -6px rgba(59,130,246,0.55)",
+                boxShadow: "0 6px 18px -6px rgba(99,102,241,0.55)",
                 flexShrink: 0,
               }}
             >
-              N
+              C
             </div>
             <div style={{ display: "flex", flexDirection: "column", lineHeight: 1.1 }}>
               <span style={{ fontWeight: 700, fontSize: 14, letterSpacing: "-0.01em", color: "var(--text)" }}>
-                NRL Adaptive
+                CyberOps
               </span>
               <span style={{ fontSize: 10, color: "var(--text-3)", letterSpacing: "0.05em", textTransform: "uppercase" }}>
-                Cybersecurity Learning
+                Security Training
               </span>
             </div>
           </div>
@@ -231,7 +249,7 @@ export default function LandingPage() {
               padding: "7px 18px",
               textDecoration: "none",
               borderRadius: 8,
-              background: "linear-gradient(135deg, #3B82F6 0%, #6366f1 100%)",
+              background: "linear-gradient(135deg, #8B87F5 0%, #6366F1 100%)",
               color: "#fff",
               boxShadow: "0 6px 18px -6px rgba(99,102,241,0.55), inset 0 1px 0 rgba(255,255,255,0.18)",
               transition: "opacity 150ms, box-shadow 150ms, transform 150ms",
@@ -262,19 +280,19 @@ export default function LandingPage() {
       <section
         style={{
           position: "relative",
-          minHeight: "calc(100vh - 64px)",
+          minHeight: "100vh",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
           overflow: "hidden",
-          padding: "80px 24px 0",
+          padding: "112px 24px 0",
         }}
       >
-        {/* Background effects */}
-        <div className="mesh-bg" />
-        <div className="aurora" />
-        <div className="grid-fade" />
+        {/* Background effects — parallax layers */}
+        <motion.div className="mesh-bg" style={{ y: yMesh }} />
+        <motion.div className="aurora" style={{ y: yAurora }} />
+        <motion.div className="grid-fade" style={{ y: yGrid }} />
         <div className="dot-grid" />
 
         {/* AI orb — only on wide screens */}
@@ -291,11 +309,12 @@ export default function LandingPage() {
             height: 480,
             borderRadius: "50%",
             background:
-              "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), transparent 40%), conic-gradient(from 220deg, rgba(59,130,246,0.45), rgba(139,92,246,0.35), rgba(20,184,166,0.30), rgba(59,130,246,0.45))",
+              "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), transparent 40%), conic-gradient(from 220deg, rgba(167,139,250,0.45), rgba(99,102,241,0.38), rgba(56,189,248,0.30), rgba(167,139,250,0.45))",
             filter: "blur(20px)",
             opacity: 0.55,
             pointerEvents: "none",
             display: "none",
+            y: yOrb,
           }}
           className="animate-float lg:block"
         />
@@ -311,6 +330,8 @@ export default function LandingPage() {
             textAlign: "center",
             maxWidth: 760,
             width: "100%",
+            y: heroLift,
+            opacity: heroFade,
           }}
         >
           {/* Status badge */}
@@ -333,7 +354,7 @@ export default function LandingPage() {
             }}
           >
             <span className="live-dot" />
-            Q-Learning engine v2.4 · live adaptation
+            Now in beta · learn security by doing
           </motion.div>
 
           {/* Headline */}
@@ -347,7 +368,7 @@ export default function LandingPage() {
               margin: "0 0 20px",
             }}
           >
-            Learn cybersecurity.
+            Learn cybersecurity
             <br />
             <span
               style={{
@@ -357,7 +378,7 @@ export default function LandingPage() {
                 backgroundClip: "text",
               }}
             >
-              Adapt. Master.
+              by breaking things — safely.
             </span>
           </motion.h1>
 
@@ -367,13 +388,13 @@ export default function LandingPage() {
             style={{
               fontSize: 18,
               color: "var(--text-2)",
-              maxWidth: 540,
+              maxWidth: 560,
               margin: "0 auto 36px",
               lineHeight: 1.6,
             }}
           >
-            An RL quiz engine that watches how you learn and reshapes every
-            session in real-time — no two learners get the same path.
+            Adaptive lessons plus fully virtual, sandboxed labs where you practise
+            ethical hacking on safe targets. No setup, no risk, no real systems — ever.
           </motion.p>
 
           {/* CTA buttons */}
@@ -382,7 +403,7 @@ export default function LandingPage() {
             style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}
           >
             <Link href="/register" className="btn btn-primary btn-lg">
-              Start learning free
+              Start hacking free
               <ArrowRight size={16} />
             </Link>
             <a href="#how-it-works" className="btn btn-ghost btn-lg">
@@ -400,7 +421,7 @@ export default function LandingPage() {
               letterSpacing: "0.02em",
             }}
           >
-            Personalised paths · Real analytics · Free forever
+            Virtual labs · Adaptive paths · Free to start
           </motion.div>
         </motion.div>
 
@@ -422,10 +443,10 @@ export default function LandingPage() {
           }}
         >
           {[
+            { value: "Sandbox", label: "Virtual labs" },
             { value: "Adaptive", label: "Personalised paths" },
-            { value: "52", label: "Topics covered" },
-            { value: "Real-time", label: "Engine feedback" },
-            { value: "Free", label: "Forever, no card" },
+            { value: "Real-time", label: "Feedback" },
+            { value: "Free", label: "To start" },
           ].map((s) => (
             <div
               key={s.label}
@@ -464,7 +485,7 @@ export default function LandingPage() {
                 textTransform: "uppercase",
               }}
             >
-              Engine pulse · learning in flight
+              Adaptive engine · live
             </div>
           </div>
         </motion.div>
@@ -493,13 +514,13 @@ export default function LandingPage() {
             }}
           >
             <Sparkles size={13} />
-            Built around your brain
+            Learn by doing
           </div>
           <h2 style={{ fontSize: 36, fontWeight: 600, letterSpacing: "-0.02em", margin: "0 0 12px" }}>
-            Why NRL Adaptive?
+            Why CyberOps?
           </h2>
           <p style={{ fontSize: 16, color: "var(--text-2)", margin: 0 }}>
-            Every feature is built to maximise long-term knowledge retention.
+            Read a lesson, then prove it in a safe sandbox. Skills stick when you use them.
           </p>
         </motion.div>
 
@@ -623,7 +644,7 @@ export default function LandingPage() {
               margin: "0 0 40px",
             }}
           >
-            52 topics, one engine
+            The skills you'll build
           </motion.h2>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -646,7 +667,7 @@ export default function LandingPage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: i * 0.04 }}
-                whileHover={{ y: -2, boxShadow: "0 8px 22px -10px rgba(59,130,246,0.45)" }}
+                whileHover={{ y: -2, boxShadow: "0 8px 22px -10px rgba(99,102,241,0.45)" }}
                 className="chip"
                 style={{ cursor: "default" }}
               >
@@ -677,10 +698,10 @@ export default function LandingPage() {
           style={{ position: "relative", zIndex: 1 }}
         >
           <h2 style={{ fontSize: 38, fontWeight: 600, letterSpacing: "-0.02em", margin: "0 0 14px" }}>
-            Ready to learn smarter?
+            Ready to get hands-on?
           </h2>
           <p style={{ fontSize: 16, color: "var(--text-2)", margin: "0 0 32px" }}>
-            Free forever. No credit card required.
+            Free to start. No credit card, no lab setup, no risk.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <Link href="/register" className="btn btn-primary btn-lg">
@@ -708,16 +729,16 @@ export default function LandingPage() {
         }}
       >
         <div>
-          © 2026 NRL Adaptive Learning System ·{" "}
+          © 2026 CyberOps ·{" "}
           <a
-            href="mailto:support@nrl.dev"
+            href="mailto:support@cyberops.dev"
             style={{ color: "var(--text-2)", textDecoration: "none" }}
           >
-            support@nrl.dev
+            support@cyberops.dev
           </a>
         </div>
         <div style={{ fontSize: 11, color: "var(--text-3)" }}>
-          Built with FastAPI + Next.js · Powered by Reinforcement Learning
+          Built with FastAPI + Next.js · Adaptive engine + virtual sandbox labs
         </div>
       </footer>
     </div>

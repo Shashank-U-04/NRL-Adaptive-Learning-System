@@ -9,10 +9,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NRL Adaptive Learning System",
+  title: "CyberOps — Cybersecurity Learning & Virtual Labs",
   description:
-    "Personalized learning platform that adapts to your pace using Reinforcement Learning. Master any topic with AI-driven question selection, real-time feedback, and smart analytics.",
-  keywords: ["adaptive learning", "AI tutor", "reinforcement learning", "EdTech", "personalized education"],
+    "Learn cybersecurity by doing. Adaptive lessons plus fully virtual, sandboxed labs where you practice ethical security testing safely — no real targets, ever.",
+  keywords: ["cybersecurity training", "ethical hacking", "virtual labs", "CTF", "security education", "sandbox labs"],
 };
 
 export default function RootLayout({

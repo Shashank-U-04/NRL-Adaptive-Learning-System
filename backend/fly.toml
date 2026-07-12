@@ -1,13 +1,13 @@
-# Fly.io configuration for the NRL backend.
+# Fly.io configuration for the CyberOps backend.
 #
 # Required secrets (set with `flyctl secrets set ...` — never commit):
-#   DATABASE_URL          postgresql+asyncpg://... (Neon connection)
+#   DATABASE_URL          postgresql+asyncpg://... (Postgres connection)
 #   SUPABASE_JWT_SECRET   Supabase project JWT signing secret (HS256)
 #
 # Optional secrets:
 #   SUPABASE_URL          https://<project>.supabase.co (if used by code)
 #   CORS_ORIGINS          comma-separated allow-list, e.g.
-#                         https://nrl-adaptive.vercel.app
+#                         https://your-frontend-domain.example
 #
 # Deploy order:
 #   cd backend && flyctl launch --no-deploy            # one-time
@@ -20,8 +20,8 @@
 # AUTO_CREATE_TABLES is intentionally "false" below so production never
 # silently mutates the schema on boot. Run migrations explicitly.
 
-app = "nrl-adaptive-api"
-primary_region = "sin"          # Singapore — closest to Neon ap-southeast-1
+app = "cyberops-api"            # change to your Fly app name before `flyctl launch`
+primary_region = "sin"          # pick the region closest to your database
 kill_signal    = "SIGINT"
 kill_timeout   = 5
 
@@ -34,8 +34,8 @@ kill_timeout   = 5
   ENVIRONMENT = "production"
   DEBUG       = "false"
   LOG_LEVEL   = "INFO"
-  # CORS_ORIGINS can be overridden per environment via flyctl secrets set.
-  CORS_ORIGINS = "https://nrl-adaptive.vercel.app"
+  # Set your real frontend origin here (or override via flyctl secrets set).
+  CORS_ORIGINS = "https://your-frontend-domain.example"
   # In production we require explicit migrations or this opt-in flag to
   # trigger SQLAlchemy create_all() at startup. Default off.
   AUTO_CREATE_TABLES = "false"

@@ -8,9 +8,13 @@ sqlalchemy[asyncio]==2.0.36
 asyncpg==0.30.0
 aiosqlite==0.20.0
 alembic==1.14.0
+# Sync driver used only for one-shot Alembic migrations (env.py strips +asyncpg)
+psycopg2-binary==2.9.10
 
 # ── Auth ──────────────────────────────────────────────────
 PyJWT==2.9.0
+# Required by PyJWT to verify Supabase's asymmetric signing keys (ES256/RS256)
+cryptography==43.0.3
 
 # ── Validation & Settings ─────────────────────────────────
 pydantic[email]==2.10.4

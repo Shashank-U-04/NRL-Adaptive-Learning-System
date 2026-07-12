@@ -241,7 +241,7 @@ export default function LeaderboardPage() {
                             <div
                               className="avatar"
                               style={{
-                                background: "linear-gradient(135deg, var(--accent), #6aa6ff)",
+                                background: "linear-gradient(135deg, var(--accent), #8B87F5)",
                                 fontSize: 11,
                               }}
                             >

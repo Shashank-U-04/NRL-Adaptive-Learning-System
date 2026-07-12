@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# NRL — One-shot dev setup. Idempotent; safe to re-run.
+# CyberOps — One-shot dev setup. Idempotent; safe to re-run.
 set -euo pipefail
 
 echo "================================================="
-echo " NRL Adaptive Learning — local dev setup"
+echo " CyberOps — local dev setup"
 echo "================================================="
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -38,8 +38,7 @@ fi
 echo
 echo "✅ Setup complete."
 echo
-echo "Next:"
-echo "  1. Start Ollama in a separate terminal:   ollama serve"
-echo "  2. Activate the venv:                     source .venv/bin/activate"
-echo "  3. Seed the database (one time):          ( cd backend && python seed.py )"
-echo "  4. Run frontend + backend together:       ./scripts/run-dev.sh"
+echo "Next (see CONNECT.md to provision Supabase + Postgres first):"
+echo "  1. Activate the venv:                     source .venv/bin/activate"
+echo "  2. Seed the database (one time):          ( cd backend && python seed.py )"
+echo "  3. Run frontend + backend together:       ./scripts/run-dev.sh"

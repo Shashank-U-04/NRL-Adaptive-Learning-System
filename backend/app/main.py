@@ -1,5 +1,5 @@
 """
-NRL Adaptive Learning System — FastAPI Application Entry Point
+CyberOps — FastAPI Application Entry Point
 
 Start: uvicorn app.main:app --reload
 """
@@ -67,7 +67,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=APP_NAME,
     version=APP_VERSION,
-    description="AI-Powered Adaptive Cybersecurity Learning Platform",
+    description="CyberOps — Adaptive cybersecurity learning + virtual sandbox labs",
     lifespan=lifespan,
 )
 
@@ -123,7 +123,6 @@ async def root():
         "version": APP_VERSION,
         "docs": "/docs",
         "health": "/health",
-        "metrics": "/metrics",
     }
 
 

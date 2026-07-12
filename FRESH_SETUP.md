@@ -1,6 +1,6 @@
 # Fresh Setup Guide
 
-End-to-end walkthrough for standing up the NRL Adaptive Learning System
+End-to-end walkthrough for standing up CyberOps
 from scratch — new Supabase project, new database, new local clone.
 Follow top-to-bottom. Each section ends with a verification step so you
 know it worked before moving on.
@@ -308,7 +308,7 @@ redeploy the backend.
   topic validation kicked in. Either seed questions for that topic or
   pick `web-security` (only topic with JSON content out of the box).
 - **`Session expired`** toast right after sign-in** — the cached
-  Supabase session in `localStorage` is stale. Visit `/clear-session`
-  (local only) and sign in again.
+  Supabase session in `localStorage` is stale. Clear the site's storage
+  in your browser dev tools (Application → Local Storage) and sign in again.
 - **`Module not found: 'torch'`** when running training — install torch
   via `pip install torch` in your backend venv.

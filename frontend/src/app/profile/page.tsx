@@ -158,7 +158,7 @@ export default function ProfilePage() {
     {
       icon: Zap,
       color: "var(--accent)",
-      bg: "rgba(59,130,246,0.12)",
+      bg: "rgba(99,102,241,0.12)",
       label: "TOTAL XP",
       value: profile?.total_xp ?? 0,
     },
@@ -206,7 +206,7 @@ export default function ProfilePage() {
                   height: 64,
                   fontSize: 20,
                   fontWeight: 600,
-                  background: "linear-gradient(135deg, var(--accent), #6aa6ff)",
+                  background: "linear-gradient(135deg, var(--accent), #8B87F5)",
                   flexShrink: 0,
                 }}
               >
@@ -389,7 +389,7 @@ export default function ProfilePage() {
             </p>
             <a
               className="btn btn-danger"
-              href="mailto:support@nrl.dev?subject=Account%20deletion%20request"
+              href="mailto:support@cyberops.dev?subject=Account%20deletion%20request"
               style={{ textDecoration: "none" }}
             >
               Request account deletion

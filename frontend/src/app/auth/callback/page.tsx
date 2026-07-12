@@ -79,8 +79,8 @@ export default function AuthCallbackPage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, marginBottom: 20 }}>
-          <div className="brand-mark">N</div>
-          <span style={{ fontWeight: 700, fontSize: 15, letterSpacing: "-0.01em" }}>NRL Adaptive</span>
+          <div className="brand-mark">C</div>
+          <span style={{ fontWeight: 700, fontSize: 15, letterSpacing: "-0.01em" }}>CyberOps</span>
         </div>
 
         <div

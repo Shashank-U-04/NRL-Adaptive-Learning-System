@@ -201,8 +201,8 @@ export default function DashboardPage() {
               index={0}
               icon={Zap}
               label="Total XP"
-              color="#3B82F6"
-              tint="rgba(59,130,246,0.12)"
+              color="#6366F1"
+              tint="rgba(99,102,241,0.12)"
               value={dashboard?.total_xp ?? 0}
             />
             <KpiCard
@@ -270,7 +270,7 @@ export default function DashboardPage() {
                   data={chartAccuracyData}
                   xKey="d"
                   yKey="acc"
-                  color="#3B82F6"
+                  color="#6366F1"
                   height={220}
                   yMin={40}
                   yMax={100}
@@ -297,7 +297,7 @@ export default function DashboardPage() {
                   valueKey="mastery"
                   labelKey="topic"
                   size={240}
-                  color="#3B82F6"
+                  color="#6366F1"
                 />
               ) : (
                 <div style={{

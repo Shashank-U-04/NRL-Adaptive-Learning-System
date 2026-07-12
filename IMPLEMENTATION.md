@@ -1,4 +1,4 @@
-# NRL Adaptive Learning System — Implementation Reference
+# CyberOps — Implementation Reference
 
 **Last updated**: 2026-05-29 | **Branch**: main | **Version**: 2.1.0
 

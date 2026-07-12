@@ -141,12 +141,12 @@ export default function LabPanel({ lab, topicId, onComplete, onBack }: LabPanelP
         <div className="space-y-1">
           <button 
             onClick={onBack}
-            className="text-slate-500 hover:text-teal-400 transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-2"
+            className="text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-2"
           >
             <ChevronLeft className="w-4 h-4" /> Exit Lab
           </button>
-          <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-            <Terminal className="w-8 h-8 text-teal-400" /> {lab.title}
+          <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-3">
+            <Terminal className="w-8 h-8 text-indigo-600" /> {lab.title}
           </h1>
         </div>
         
@@ -164,22 +164,22 @@ export default function LabPanel({ lab, topicId, onComplete, onBack }: LabPanelP
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Instructions Side */}
         <div className="space-y-6">
-          <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
-            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <div className="p-6 rounded-2xl bg-white/60 border border-black/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
+            <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-500" /> Objective
             </h3>
-            <p className="text-slate-300 leading-relaxed mb-6">
+            <p className="text-slate-600 leading-relaxed mb-6">
               {lab.description}
             </p>
-            
+
             <h3 className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">Instructions</h3>
             <ul className="space-y-4">
               {lab.instructions.map((step, i) => (
                 <li key={i} className="flex gap-4">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-500">
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-slate-100 border border-black/[0.06] flex items-center justify-center text-[10px] font-bold text-slate-500">
                     {i + 1}
                   </span>
-                  <span className="text-slate-400 text-sm">{step}</span>
+                  <span className="text-slate-600 text-sm">{step}</span>
                 </li>
               ))}
             </ul>
@@ -188,20 +188,20 @@ export default function LabPanel({ lab, topicId, onComplete, onBack }: LabPanelP
           <div className="p-6 rounded-2xl bg-indigo-500/5 border border-indigo-500/10 relative overflow-hidden">
             <div className="relative z-10">
               <div className="flex justify-between items-center mb-2">
-                <h3 className="text-sm font-bold text-indigo-400 uppercase tracking-widest">Hint System</h3>
-                <button 
+                <h3 className="text-sm font-bold text-indigo-600 uppercase tracking-widest">Hint System</h3>
+                <button
                   onClick={getNextHint}
-                  className="text-[10px] font-bold text-indigo-500 hover:text-indigo-400 transition-colors"
+                  className="text-[10px] font-bold text-indigo-600 hover:text-indigo-700 transition-colors"
                 >
                   {showHint ? "Need another?" : "Reveal Hint"}
                 </button>
               </div>
               <AnimatePresence>
                 {showHint && (
-                  <motion.p 
+                  <motion.p
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-xs text-indigo-300/80 font-medium italic leading-relaxed"
+                    className="text-sm text-indigo-700/90 font-medium italic leading-relaxed"
                   >
                     💡 {hints[hintIndex]}
                   </motion.p>
@@ -212,7 +212,7 @@ export default function LabPanel({ lab, topicId, onComplete, onBack }: LabPanelP
         </div>
 
         {/* Interactive Terminal Side */}
-        <SkeuomorphicPanel title="NRL-SIMULATOR-V1.0" className="h-full min-h-[500px] flex flex-col">
+        <SkeuomorphicPanel title="CYBEROPS-SANDBOX-V1.0" className="h-full min-h-[500px] flex flex-col">
           <div className="flex-grow flex flex-col space-y-4">
             {/* Simulation Terminal Display */}
             <div className="flex-grow font-mono text-sm space-y-1 overflow-y-auto max-h-[300px] scrollbar-thin scrollbar-thumb-slate-800 p-2">

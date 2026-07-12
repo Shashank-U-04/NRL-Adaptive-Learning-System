@@ -24,7 +24,7 @@ type DifficultyFilter = "all" | "beginner" | "intermediate" | "advanced";
 
 // ── Per-topic theming (hash → palette) ────────────────────
 const THEME_PALETTE = [
-  { from: "#3B82F6", to: "#6aa6ff", label: "accent" },
+  { from: "#6366F1", to: "#8B87F5", label: "accent" },
   { from: "#8B5CF6", to: "#a78bfa", label: "violet" },
   { from: "#14B8A6", to: "#5eead4", label: "teal" },
   { from: "#F59E0B", to: "#fbbf24", label: "amber" },
@@ -681,8 +681,8 @@ function ModuleView({
               width: 72,
               height: 72,
               borderRadius: 999,
-              border: `1px solid ${progress?.is_completed ? "rgba(16,185,129,0.3)" : "rgba(59,130,246,0.3)"}`,
-              background: progress?.is_completed ? "rgba(16,185,129,0.08)" : "rgba(59,130,246,0.08)",
+              border: `1px solid ${progress?.is_completed ? "rgba(16,185,129,0.3)" : "rgba(99,102,241,0.3)"}`,
+              background: progress?.is_completed ? "rgba(16,185,129,0.08)" : "rgba(99,102,241,0.08)",
               display: "grid",
               placeItems: "center",
             }}

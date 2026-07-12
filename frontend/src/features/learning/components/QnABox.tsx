@@ -29,15 +29,15 @@ export default function QnABox({ question, onCorrect }: QnABoxProps) {
   };
 
   return (
-    <div className="my-8 p-8 rounded-3xl bg-slate-900/80 border border-slate-700 shadow-2xl backdrop-blur-sm">
+    <div className="my-8 p-8 rounded-3xl bg-white/70 border border-black/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_12px_40px_-16px_rgba(70,60,150,0.25)] backdrop-blur-xl">
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30">
-          <span className="text-xs font-bold text-indigo-400">?</span>
+        <div className="w-8 h-8 rounded-lg bg-indigo-500/15 flex items-center justify-center border border-indigo-500/30">
+          <span className="text-xs font-bold text-indigo-600">?</span>
         </div>
-        <h4 className="text-lg font-bold text-white">Checkpoint</h4>
+        <h4 className="text-lg font-bold text-slate-900">Checkpoint</h4>
       </div>
 
-      <p className="text-slate-200 text-lg mb-8 leading-relaxed">
+      <p className="text-slate-700 text-lg mb-8 leading-relaxed">
         {question.question}
       </p>
 
@@ -53,14 +53,14 @@ export default function QnABox({ question, onCorrect }: QnABoxProps) {
               disabled={isSubmitted}
               onClick={() => setSelectedOption(option)}
               className={`w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-center justify-between ${
-                isSelected 
-                  ? "bg-indigo-500/10 border-indigo-500/50 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]" 
-                  : "bg-slate-800/40 border-slate-700 hover:border-slate-500"
+                isSelected
+                  ? "bg-indigo-500/10 border-indigo-500/50 shadow-[inset_0_2px_4px_rgba(99,102,241,0.12)]"
+                  : "bg-white/60 border-black/[0.06] hover:border-indigo-300"
               } ${showSuccess ? "border-emerald-500/50 bg-emerald-500/5" : ""} ${
                 showError ? "border-rose-500/50 bg-rose-500/5" : ""
               }`}
             >
-              <span className={`font-medium ${isSelected ? "text-indigo-300" : "text-slate-400"}`}>
+              <span className={`font-medium ${isSelected ? "text-indigo-700" : "text-slate-600"}`}>
                 {option}
               </span>
               
@@ -92,16 +92,16 @@ export default function QnABox({ question, onCorrect }: QnABoxProps) {
               <Info className="w-5 h-5" />
             </div>
             <div>
-              <p className={`font-bold mb-1 ${isCorrect ? "text-emerald-400" : "text-rose-400"}`}>
+              <p className={`font-bold mb-1 ${isCorrect ? "text-emerald-600" : "text-rose-600"}`}>
                 {isCorrect ? "Excellent!" : "Not quite right"}
               </p>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="text-sm text-slate-500 leading-relaxed">
                 {question.explanation}
               </p>
               {!isCorrect && (
-                <button 
+                <button
                   onClick={() => { setIsSubmitted(false); setSelectedOption(null); setIsCorrect(null); }}
-                  className="mt-3 text-xs font-bold uppercase tracking-widest text-indigo-400 hover:text-indigo-300 transition-colors"
+                  className="mt-3 text-xs font-bold uppercase tracking-widest text-indigo-600 hover:text-indigo-700 transition-colors"
                 >
                   Try Again
                 </button>

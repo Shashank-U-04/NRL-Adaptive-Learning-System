@@ -1,4 +1,4 @@
-# NRL Adaptive Learning Platform Architecture
+# CyberOps — Learning Platform Architecture
 
 ## Product Flow
 

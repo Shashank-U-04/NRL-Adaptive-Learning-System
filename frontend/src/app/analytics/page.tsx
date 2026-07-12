@@ -130,8 +130,8 @@ export default function AnalyticsPage() {
       icon: BookOpen,
       label: "Total questions",
       value: dashboard?.total_questions ?? 0,
-      color: "#3B82F6",
-      tint: "rgba(59,130,246,0.12)",
+      color: "#6366F1",
+      tint: "rgba(99,102,241,0.12)",
     },
     {
       icon: Target,
@@ -216,7 +216,7 @@ export default function AnalyticsPage() {
                 data={lineData}
                 xKey="d"
                 yKey="acc"
-                color="#3B82F6"
+                color="#6366F1"
                 height={300}
                 yMin={0}
                 yMax={100}

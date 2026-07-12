@@ -13,13 +13,8 @@ import os
 import sys
 from pathlib import Path
 
-# Force SQLite + disable rate limit/metrics for tests BEFORE app imports
+# Force SQLite + a test auth secret BEFORE app imports
 os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///:memory:")
-os.environ.setdefault("RATE_LIMIT_ENABLED", "false")
-os.environ.setdefault("METRICS_ENABLED", "false")
-os.environ.setdefault("AI_PROVIDER", "none")
-os.environ.setdefault("OLLAMA_TIMEOUT_SECONDS", "2")  # fail-fast in tests
-os.environ.setdefault("SECRET_KEY", "test-secret-key-32-characters-long-padding")
 os.environ.setdefault("DEBUG", "true")
 # Supabase JWT secret is required at startup; provide a test sentinel
 os.environ.setdefault("SUPABASE_JWT_SECRET", "test-supabase-jwt-secret-sentinel")

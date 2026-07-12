@@ -6,12 +6,13 @@ import { useAuth } from "@/lib/auth-context";
 import { useQuery } from "@tanstack/react-query";
 import { learningApi } from "@/lib/api";
 import {
-  LayoutDashboard, Play, BarChart2, Trophy, BookOpen, User, LogOut,
+  LayoutDashboard, Play, BarChart2, Trophy, BookOpen, User, LogOut, FlaskConical,
 } from "lucide-react";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, section: "Main" },
   { href: "/session",   label: "Start Session", icon: Play,             section: "Main" },
+  { href: "/labs",      label: "Labs",          icon: FlaskConical,     section: "Main" },
   { href: "/analytics", label: "Analytics",     icon: BarChart2,        section: "Insights" },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy,           section: "Insights" },
   { href: "/learning",  label: "Learning",      icon: BookOpen,         section: "Library" },
@@ -51,10 +52,10 @@ export default function Sidebar() {
     <aside className="sidebar">
       {/* Brand */}
       <div className="brand">
-        <div className="brand-mark">N</div>
+        <div className="brand-mark">C</div>
         <div>
-          <div className="brand-name">NRL</div>
-          <div className="brand-sub">Adaptive Learning</div>
+          <div className="brand-name">CyberOps</div>
+          <div className="brand-sub">Security Training</div>
         </div>
       </div>
 
@@ -91,7 +92,7 @@ export default function Sidebar() {
           <div
             className="avatar"
             style={{
-              background: "linear-gradient(135deg, #3B82F6, #6aa6ff)",
+              background: "linear-gradient(135deg, #6366F1, #8B87F5)",
               fontSize: 12,
             }}
           >

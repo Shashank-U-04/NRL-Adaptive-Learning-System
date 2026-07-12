@@ -33,7 +33,7 @@ export default function Navbar() {
             <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: "var(--gradient-primary)" }}>
               <Brain className="w-5 h-5 text-white" />
             </div>
-            <span className="text-lg font-bold">NRL Adaptive Learning System</span>
+            <span className="text-lg font-bold">CyberOps</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-5">

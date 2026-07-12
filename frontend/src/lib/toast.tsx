@@ -30,7 +30,7 @@ const ICONS: Record<ToastKind, typeof CheckCircle2> = {
 const COLORS: Record<ToastKind, { fg: string; border: string }> = {
   success: { fg: "var(--green)", border: "rgba(16,185,129,0.35)" },
   error: { fg: "var(--red)", border: "rgba(239,68,68,0.35)" },
-  info: { fg: "var(--accent)", border: "rgba(59,130,246,0.35)" },
+  info: { fg: "var(--accent)", border: "rgba(99,102,241,0.35)" },
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {

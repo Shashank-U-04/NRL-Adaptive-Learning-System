@@ -23,7 +23,7 @@ function smoothPath(pts: Pt[]): string {
 }
 
 // ── Sparkline ────────────────────────────────────────────
-export function Sparkline({ data, color = "#3B82F6", height = 32 }: {
+export function Sparkline({ data, color = "#6366F1", height = 32 }: {
   data: number[];
   color?: string;
   height?: number;
@@ -53,7 +53,7 @@ export function Sparkline({ data, color = "#3B82F6", height = 32 }: {
 }
 
 // ── Line chart ───────────────────────────────────────────
-export function LineChart({ data, xKey, yKey, color = "#3B82F6", height = 220, yMin = 0, yMax = 100, yFormat = (v: number) => `${v}%` }: {
+export function LineChart({ data, xKey, yKey, color = "#6366F1", height = 220, yMin = 0, yMax = 100, yFormat = (v: number) => `${v}%` }: {
   data: Record<string, unknown>[];
   xKey: string;
   yKey: string;
@@ -124,7 +124,7 @@ export function LineChart({ data, xKey, yKey, color = "#3B82F6", height = 220, y
           <circle key={i} cx={p.x} cy={p.y} r={hover === i ? 4 : 2.5} fill={hover === i ? "#fff" : color} stroke={hover === i ? color : "none"} strokeWidth="2" />
         ))}
         {hover != null && pts[hover] && (
-          <line x1={pts[hover].x} y1={padT} x2={pts[hover].x} y2={H - padB} stroke="rgba(59,130,246,0.35)" strokeDasharray="3 3" />
+          <line x1={pts[hover].x} y1={padT} x2={pts[hover].x} y2={H - padB} stroke="rgba(99,102,241,0.35)" strokeDasharray="3 3" />
         )}
       </svg>
       {hover != null && pts[hover] && (
@@ -138,7 +138,7 @@ export function LineChart({ data, xKey, yKey, color = "#3B82F6", height = 220, y
 }
 
 // ── Radar chart ──────────────────────────────────────────
-export function RadarChart({ data, valueKey, labelKey, max = 100, color = "#3B82F6", size = 220 }: {
+export function RadarChart({ data, valueKey, labelKey, max = 100, color = "#6366F1", size = 220 }: {
   data: Record<string, unknown>[];
   valueKey: string;
   labelKey: string;
@@ -237,7 +237,7 @@ export function StackedBar({ data, keys, colors, xKey, height = 220 }: {
         })}
       </svg>
       {hover != null && (
-        <div style={{ position: "absolute", left: `${((padL + gap * (hover + 0.5)) / W) * 100}%`, top: 8, transform: "translateX(-50%)", background: "rgba(255,255,255,0.97)", border: "1px solid rgba(59,130,246,0.4)", borderRadius: 8, padding: "8px 10px", fontSize: 11, pointerEvents: "none", minWidth: 130, zIndex: 10, boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}>
+        <div style={{ position: "absolute", left: `${((padL + gap * (hover + 0.5)) / W) * 100}%`, top: 8, transform: "translateX(-50%)", background: "rgba(255,255,255,0.97)", border: "1px solid rgba(99,102,241,0.4)", borderRadius: 8, padding: "8px 10px", fontSize: 11, pointerEvents: "none", minWidth: 130, zIndex: 10, boxShadow: "0 4px 12px rgba(0,0,0,0.08)" }}>
           <div style={{ color: "var(--text-3)", fontSize: 10, marginBottom: 4 }}>{String(data[hover][xKey])}</div>
           {keys.map((k, ki) => (
             <div key={k} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, color: "var(--text)" }}>

@@ -1,8 +1,9 @@
 """
-NRL Adaptive Learning System — Application Configuration
+CyberOps — Application Configuration
 
 All settings loaded from environment variables / .env file.
 Supabase handles authentication; SUPABASE_JWT_SECRET is required at startup.
+See CONNECT.md for how to provision the external services this app expects.
 """
 
 import os
@@ -14,8 +15,8 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent.parent
 load_dotenv(ROOT_DIR / ".env")
 
 # ── App ──────────────────────────────────────────────────
-APP_NAME = os.getenv("APP_NAME", "NRL Adaptive Learning System")
-APP_VERSION = "2.1.0"
+APP_NAME = os.getenv("APP_NAME", "CyberOps")
+APP_VERSION = "3.0.0"
 DEBUG = os.getenv("DEBUG", "true").lower() == "true"
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 
@@ -30,18 +31,21 @@ if DATABASE_URL.startswith("postgresql://") and "+asyncpg" not in DATABASE_URL:
     DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+asyncpg://", 1)
 
 # ── Supabase Auth ─────────────────────────────────────────
+# Two verification modes are supported:
+#   • Asymmetric (recommended, Supabase's new signing keys, ES256/RS256):
+#     set SUPABASE_URL — tokens are verified against the project's public JWKS.
+#   • Legacy symmetric (HS256): set SUPABASE_JWT_SECRET (the old shared secret).
+# At least one must be configured or the app refuses to start.
 SUPABASE_JWT_SECRET: str = os.getenv("SUPABASE_JWT_SECRET", "").strip()
-SUPABASE_URL: str = os.getenv("SUPABASE_URL", "").strip()
+SUPABASE_URL: str = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
 
-if not SUPABASE_JWT_SECRET:
+if not SUPABASE_URL and not SUPABASE_JWT_SECRET:
     raise ValueError(
-        "SUPABASE_JWT_SECRET is required but was not set. "
-        "Add it to your .env file or environment before starting the server."
+        "No Supabase auth is configured — CyberOps cannot start.\n"
+        "Set SUPABASE_URL (recommended — verifies tokens via the project's public "
+        "JWKS, no secret needed) or SUPABASE_JWT_SECRET (legacy HS256) in your .env.\n"
+        "See CONNECT.md for the full setup checklist."
     )
-
-# ── JWT Auth (legacy / internal tokens) ──────────────────
-SECRET_KEY = os.getenv("SECRET_KEY", "nrl-dev-secret-change-in-production-min-32-chars")
-ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
 
 # ── CORS ─────────────────────────────────────────────────
 _cors_raw = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")

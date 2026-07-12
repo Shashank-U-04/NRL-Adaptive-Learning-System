@@ -1,6 +1,18 @@
-# NRL Adaptive Learning System
+# CyberOps
 
-Adaptive cybersecurity learning platform. Content difficulty adjusts in real-time using a hybrid engine: deterministic safety rules → Neural DQN policy → heuristic fallback. Authentication is fully managed by Supabase.
+**Learn cybersecurity by doing.** CyberOps pairs adaptive lessons with fully
+virtual, sandboxed labs where you practise ethical security testing on safe,
+simulated targets — no real systems, ever. Two pillars:
+
+1. **Learning** — a structured cybersecurity curriculum with adaptive quizzes.
+   Difficulty adjusts in real time via a hybrid engine: safety rules → neural
+   DQN policy → heuristic fallback.
+2. **Virtual Sandbox Labs** — hands-on, CTF-style challenges (SQLi, XSS, auth
+   bypass, recon…) that run entirely in the browser against fake targets.
+
+> **Getting it running:** this repo ships **de-wired** (no live credentials).
+> See **[CONNECT.md](CONNECT.md)** for the exact external services to connect
+> (Supabase auth + a Postgres database) and how.
 
 ## Tech Stack
 
@@ -9,9 +21,10 @@ Adaptive cybersecurity learning platform. Content difficulty adjusts in real-tim
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS v4 |
 | UI | Recharts, Framer Motion, Lucide React, TanStack Query |
 | Backend | FastAPI 0.115, Python 3.11+, SQLAlchemy 2.0 async |
-| Database | PostgreSQL (Neon cloud) via asyncpg |
+| Database | PostgreSQL (Neon or Supabase) via asyncpg |
 | Auth | Supabase Auth — JWT validated server-side with PyJWT |
 | Adaptive Engine | Safety rules → DQN (PyTorch, optional) → heuristic fallback |
+| Labs | Deterministic in-browser simulations — no real targets, no code execution |
 | Content | Static JSON datasets — no AI generation dependency |
 
 ## Prerequisites
@@ -29,9 +42,12 @@ Adaptive cybersecurity learning platform. Content difficulty adjusts in real-tim
 git clone https://github.com/Shashank-U-04/NRL-Adaptive-Learning-System.git
 cd NRL-Adaptive-Learning-System
 cp .env.example .env
+cp frontend/.env.example frontend/.env.local
 ```
 
-Edit `.env` and fill in the required values (see [Environment Variables](#environment-variables)).
+Then fill in the blanks. **[CONNECT.md](CONNECT.md)** walks through provisioning
+Supabase + Postgres step by step; the values map to the fields in `.env` and
+`frontend/.env.local`. The backend will not start until they are set.
 
 ### 2. Supabase setup
 
@@ -138,11 +154,11 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 
 ## Features
 
+- **Virtual sandbox labs** — perform real attacks against safe, simulated targets; capture CTF flags. No code execution, no real systems.
 - **Adaptive difficulty** — 3-phase engine: safety rules → DQN neural policy → heuristic fallback
 - **Supabase Auth** — sign up, sign in, sign out; no custom token management
 - **XP, streaks, knowledge level** — tracked per user session
 - **Global leaderboard** — ranked by XP
-- **Interactive lab simulations** — pattern matching, safe (no code execution)
 - **Analytics dashboards** — accuracy trend, weak topics, session history
 - **Static content delivery** — cybersecurity modules from JSON; zero AI API cost
 - **Security headers** — X-Content-Type-Options, X-Frame-Options, HSTS (production), CORS locked down
@@ -173,7 +189,7 @@ NRL-Adaptive-Learning-System/
 │       └── lib/               # supabase.ts, auth-context.tsx, api.ts
 ├── .github/workflows/         # CI (test + lint) and deploy pipelines
 ├── docker-compose.yml         # Local dev: backend + frontend + postgres
-└── monitoring/                # Grafana/Loki configs (optional observability)
+└── CONNECT.md                 # External-services setup (auth + database)
 ```
 
 ## Docker (local dev)

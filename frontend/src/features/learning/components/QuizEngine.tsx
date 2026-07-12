@@ -62,11 +62,11 @@ export default function QuizEngine({ questions, title, onComplete, onBack, userW
     return (
       <div className="max-w-2xl mx-auto py-12">
         <GlassCard className="text-center p-12">
-          <div className="w-24 h-24 rounded-full bg-slate-800/40 flex items-center justify-center border border-slate-700 mx-auto mb-8">
-            <BarChart3 className="w-12 h-12 text-slate-500" />
+          <div className="w-24 h-24 rounded-full bg-slate-100 flex items-center justify-center border border-black/[0.06] mx-auto mb-8">
+            <BarChart3 className="w-12 h-12 text-slate-400" />
           </div>
-          <h2 className="text-2xl font-bold text-white mb-2">No quiz available</h2>
-          <p className="text-slate-400 mb-8 font-medium">
+          <h2 className="text-2xl font-bold text-slate-900 mb-2">No quiz available</h2>
+          <p className="text-slate-500 mb-8 font-medium">
             This module doesn&apos;t have any quiz questions yet. Try a lesson or lab instead.
           </p>
           <NeumorphicButton onClick={onBack} className="!px-8 !py-3">
@@ -136,31 +136,31 @@ export default function QuizEngine({ questions, title, onComplete, onBack, userW
             animate={{ scale: 1 }} 
             className="w-24 h-24 rounded-full bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20 mx-auto mb-8"
           >
-            <Trophy className="w-12 h-12 text-indigo-400" />
+            <Trophy className="w-12 h-12 text-indigo-600" />
           </motion.div>
-          
-          <h2 className="text-4xl font-bold text-white mb-2">Quiz Complete!</h2>
-          <p className="text-slate-400 mb-8 font-medium">Detailed performance analytics ready.</p>
-          
+
+          <h2 className="text-4xl font-bold text-slate-900 mb-2">Quiz Complete!</h2>
+          <p className="text-slate-500 mb-8 font-medium">Detailed performance analytics ready.</p>
+
           <div className="grid grid-cols-2 gap-6 mb-8">
-            <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
+            <div className="p-6 rounded-2xl bg-white/60 border border-black/[0.06]">
               <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-1">Score</p>
-              <p className="text-4xl font-black text-indigo-400">{stats.score}%</p>
+              <p className="text-4xl font-black text-indigo-600">{stats.score}%</p>
             </div>
-            <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
+            <div className="p-6 rounded-2xl bg-white/60 border border-black/[0.06]">
               <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-1">Avg Time</p>
-              <p className="text-4xl font-black text-teal-400">{stats.avgTime}s</p>
+              <p className="text-4xl font-black text-violet-600">{stats.avgTime}s</p>
             </div>
           </div>
 
           {stats.weakAreas.length > 0 && (
-            <div className="mb-10 text-left p-6 rounded-2xl bg-rose-500/5 border border-rose-500/10">
-              <p className="text-xs font-bold text-rose-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <div className="mb-10 text-left p-6 rounded-2xl bg-rose-500/5 border border-rose-500/15">
+              <p className="text-xs font-bold text-rose-600 uppercase tracking-widest mb-3 flex items-center gap-2">
                 <BarChart3 className="w-4 h-4" /> Recommended Review Areas
               </p>
               <div className="flex flex-wrap gap-2">
                 {stats.weakAreas.map(area => (
-                  <span key={area} className="px-3 py-1 rounded-lg bg-rose-500/10 text-rose-300 text-[10px] font-bold uppercase border border-rose-500/20">
+                  <span key={area} className="px-3 py-1 rounded-lg bg-rose-500/10 text-rose-700 text-[10px] font-bold uppercase border border-rose-500/20">
                     {area}
                   </span>
                 ))}
@@ -172,7 +172,7 @@ export default function QuizEngine({ questions, title, onComplete, onBack, userW
              <NeumorphicButton onClick={() => onComplete(stats.score, stats)} className="w-full !py-4 text-lg">
                Save Progress & Continue
              </NeumorphicButton>
-             <button onClick={onBack} className="text-slate-500 text-sm font-bold uppercase tracking-widest hover:text-slate-300 transition-colors">
+             <button onClick={onBack} className="text-slate-500 text-sm font-bold uppercase tracking-widest hover:text-slate-700 transition-colors">
                Review Answers
              </button>
           </div>
@@ -186,23 +186,23 @@ export default function QuizEngine({ questions, title, onComplete, onBack, userW
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <button 
+          <button
             onClick={onBack}
-            className="text-slate-500 hover:text-indigo-400 transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-2"
+            className="text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-2"
           >
             <ChevronLeft className="w-4 h-4" /> Cancel Quiz
           </button>
-          <h1 className="text-2xl font-bold text-white">{title}</h1>
+          <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
         </div>
-        
+
         <div className="flex items-center gap-6">
-           <div className="flex items-center gap-2 text-slate-400">
+           <div className="flex items-center gap-2 text-slate-500">
              <Timer className="w-4 h-4" />
              <span className="text-xs font-mono font-bold tracking-widest">{formattedElapsed}</span>
            </div>
            <div className="flex items-center gap-2">
              <span className="text-xs font-bold text-slate-500">Q{currentIdx + 1}/{questions.length}</span>
-             <div className="w-32 h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+             <div className="w-32 h-1.5 bg-slate-200 rounded-full overflow-hidden border border-black/[0.06]">
                <div className="h-full bg-indigo-500" style={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }} />
              </div>
            </div>
@@ -218,12 +218,12 @@ export default function QuizEngine({ questions, title, onComplete, onBack, userW
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.3 }}
         >
-          <GlassCard className="p-10 !bg-slate-900/40">
+          <GlassCard className="p-10 !bg-white/70">
             <div className="mb-10">
-              <span className="inline-block px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-bold uppercase tracking-widest mb-4">
+              <span className="inline-block px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 text-[10px] font-bold uppercase tracking-widest mb-4">
                 Difficulty: {currentQuestion.difficulty * 10}
               </span>
-              <h3 className="text-2xl font-bold text-slate-100 leading-tight">
+              <h3 className="text-2xl font-bold text-slate-900 leading-tight">
                 {currentQuestion.question}
               </h3>
             </div>
@@ -240,15 +240,15 @@ export default function QuizEngine({ questions, title, onComplete, onBack, userW
                     disabled={isSubmitted}
                     onClick={() => setSelectedOption(option)}
                     className={`w-full text-left p-5 rounded-2xl border transition-all relative overflow-hidden group ${
-                      isSelected 
-                        ? "bg-indigo-500/10 border-indigo-500/40 shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)]" 
-                        : "bg-slate-900/60 border-slate-800 hover:border-slate-600"
+                      isSelected
+                        ? "bg-indigo-500/10 border-indigo-500/40 shadow-[inset_0_2px_8px_rgba(99,102,241,0.12)]"
+                        : "bg-white/60 border-black/[0.06] hover:border-indigo-300"
                     } ${isCorrect ? "border-emerald-500/50 bg-emerald-500/10" : ""} ${
                       isWrong ? "border-rose-500/50 bg-rose-500/10" : ""
                     }`}
                   >
                     <div className="flex items-center justify-between relative z-10">
-                      <span className={`text-lg font-medium transition-colors ${isSelected ? "text-white" : "text-slate-400 group-hover:text-slate-300"}`}>
+                      <span className={`text-lg font-medium transition-colors ${isSelected ? "text-slate-900" : "text-slate-600 group-hover:text-slate-800"}`}>
                         {option}
                       </span>
                       {isCorrect && <CheckCircle2 className="w-6 h-6 text-emerald-500" />}
@@ -289,7 +289,7 @@ export default function QuizEngine({ questions, title, onComplete, onBack, userW
       </AnimatePresence>
 
       {/* Footer Info */}
-      <div className="flex justify-center gap-12 text-slate-600">
+      <div className="flex justify-center gap-12 text-slate-500">
         <div className="flex items-center gap-2">
            <BarChart3 className="w-4 h-4" />
            <span className="text-[10px] font-bold uppercase tracking-widest">Adaptive Engine Active</span>

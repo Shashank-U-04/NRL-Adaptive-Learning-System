@@ -38,7 +38,7 @@ interface SessionSummaryData {
 // currently surfaces only the fully-featured topics.
 const TOPICS = [
   { id: "web-security",     name: "Web Security",         icon: Shield,   color: "#10B981", subtitle: "OWASP, XSS, CSRF, SQLi",               available: true  },
-  { id: "network-security", name: "Network Security",     icon: Network,  color: "#3B82F6", subtitle: "TLS, segmentation, firewalls",         available: false },
+  { id: "network-security", name: "Network Security",     icon: Network,  color: "#6366F1", subtitle: "TLS, segmentation, firewalls",         available: false },
   { id: "cryptography",     name: "Cryptography",         icon: Lock,     color: "#8B5CF6", subtitle: "Ciphers, hashing & keys",              available: false },
   { id: "auth-and-iam",     name: "Authentication & IAM", icon: KeyRound, color: "#F59E0B", subtitle: "MFA, SSO, OAuth, JWTs",                available: false },
   { id: "secure-coding",    name: "Secure Coding",        icon: Code2,    color: "#F43F5E", subtitle: "Input validation, deps, secrets",      available: false },
@@ -274,7 +274,7 @@ function SessionPageInner() {
                   placeItems: "center",
                   color: "#fff",
                   flexShrink: 0,
-                  boxShadow: "0 8px 24px -8px rgba(59,130,246,0.55)",
+                  boxShadow: "0 8px 24px -8px rgba(99,102,241,0.55)",
                 }}
               >
                 <Brain size={26} />

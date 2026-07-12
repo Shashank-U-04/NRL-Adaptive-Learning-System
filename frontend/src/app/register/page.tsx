@@ -190,8 +190,8 @@ export default function RegisterPage() {
               marginBottom: 28,
             }}
           >
-            <div className="brand-mark">N</div>
-            <span style={{ fontWeight: 700, fontSize: 16, letterSpacing: "-0.01em" }}>NRL Adaptive</span>
+            <div className="brand-mark">C</div>
+            <span style={{ fontWeight: 700, fontSize: 16, letterSpacing: "-0.01em" }}>CyberOps</span>
           </Link>
           <h2
             style={{
@@ -265,8 +265,8 @@ export default function RegisterPage() {
                 color: "inherit",
               }}
             >
-              <div className="brand-mark">N</div>
-              <span style={{ fontWeight: 700, fontSize: 15 }}>NRL Adaptive</span>
+              <div className="brand-mark">C</div>
+              <span style={{ fontWeight: 700, fontSize: 15 }}>CyberOps</span>
             </Link>
             <h1 style={{ fontSize: 26, fontWeight: 600, margin: "0 0 6px", letterSpacing: "-0.02em" }}>
               {needsConfirmation ? "Check your email" : "Create your account"}
