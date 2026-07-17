@@ -178,5 +178,65 @@
     },
     "correct_answer": "B",
     "explanation": "Generic errors reduce account enumeration risk."
+  },
+  {
+    "id": "websec-l1-013",
+    "topic": "CSRF",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does a CSRF attack trick a logged-in user's browser into doing?",
+    "options": {
+      "A": "Sending an unwanted state-changing request the user is already authenticated for",
+      "B": "Decrypting the site's TLS certificate",
+      "C": "Downloading the database schema",
+      "D": "Guessing the user's password offline"
+    },
+    "correct_answer": "A",
+    "explanation": "CSRF abuses the victim's existing session so the browser attaches valid cookies to a forged request."
+  },
+  {
+    "id": "websec-l1-014",
+    "topic": "CSRF",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which defense most directly stops classic CSRF?",
+    "options": {
+      "A": "A unique anti-CSRF token tied to the user's session",
+      "B": "A longer page title",
+      "C": "Compressing images",
+      "D": "Storing the password in a cookie"
+    },
+    "correct_answer": "A",
+    "explanation": "A secret per-session token the attacker cannot know or read makes forged requests fail validation."
+  },
+  {
+    "id": "websec-l1-015",
+    "topic": "Broken Access Control",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "A page at /account?id=1001 shows your data; changing it to id=1002 shows someone else's. What flaw is this?",
+    "options": {
+      "A": "Insecure direct object reference (broken access control)",
+      "B": "Cross-site scripting",
+      "C": "Weak password hashing",
+      "D": "A TLS misconfiguration"
+    },
+    "correct_answer": "A",
+    "explanation": "The app trusts a client-supplied id without checking the object belongs to the current user."
+  },
+  {
+    "id": "websec-l1-016",
+    "topic": "Broken Access Control",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What is the safest default for access control decisions?",
+    "options": {
+      "A": "Deny by default and grant access only when explicitly allowed",
+      "B": "Allow everything unless it is on a block list",
+      "C": "Decide access in the browser UI",
+      "D": "Trust any request that has a valid session cookie"
+    },
+    "correct_answer": "A",
+    "explanation": "Default-deny means a forgotten check fails closed instead of exposing data."
   }
 ]

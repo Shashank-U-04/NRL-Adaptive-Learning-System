@@ -1,0 +1,242 @@
+[
+  {
+    "id": "netsec-l1-001",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does TLS provide for data moving between a browser and a server?",
+    "options": {
+      "A": "Confidentiality and integrity of the traffic in transit",
+      "B": "Faster database queries",
+      "C": "Automatic password creation",
+      "D": "More disk space on the server"
+    },
+    "correct_answer": "A",
+    "explanation": "TLS encrypts the connection and detects tampering, so traffic cannot be read or altered on the wire."
+  },
+  {
+    "id": "netsec-l1-002",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which URL scheme indicates the connection is protected by TLS?",
+    "options": {
+      "A": "https://",
+      "B": "http://",
+      "C": "ftp://",
+      "D": "ws://"
+    },
+    "correct_answer": "A",
+    "explanation": "The https scheme means HTTP is carried over a TLS-encrypted channel."
+  },
+  {
+    "id": "netsec-l1-003",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Why is serving a login page over plain HTTP a problem?",
+    "options": {
+      "A": "Credentials travel unencrypted and can be read by anyone on the network path",
+      "B": "The page will not load at all",
+      "C": "It uses too much bandwidth",
+      "D": "It disables cookies automatically"
+    },
+    "correct_answer": "A",
+    "explanation": "Without TLS, submitted usernames and passwords are visible to network eavesdroppers."
+  },
+  {
+    "id": "netsec-l1-004",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does a valid TLS certificate help a client confirm?",
+    "options": {
+      "A": "That the server is the identity it claims to be",
+      "B": "That the server has a fast CPU",
+      "C": "That the user has a strong password",
+      "D": "That the site has no bugs"
+    },
+    "correct_answer": "A",
+    "explanation": "A certificate signed by a trusted CA binds the server's identity to its public key."
+  },
+  {
+    "id": "netsec-l1-005",
+    "topic": "Network Recon & Scanning",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What is the main purpose of a port scan such as nmap?",
+    "options": {
+      "A": "Discover which network services and ports are open on a host",
+      "B": "Encrypt the target's hard drive",
+      "C": "Reset the target's password",
+      "D": "Speed up the target's website"
+    },
+    "correct_answer": "A",
+    "explanation": "Scanning enumerates reachable ports and services, mapping the target's attack surface."
+  },
+  {
+    "id": "netsec-l1-006",
+    "topic": "Network Recon & Scanning",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "In a scan result, what does a port marked 'open' mean?",
+    "options": {
+      "A": "A service is listening and reachable on that port",
+      "B": "The port is physically damaged",
+      "C": "The port is encrypted",
+      "D": "The port belongs to the attacker"
+    },
+    "correct_answer": "A",
+    "explanation": "An open port has a service accepting connections, which is a candidate for further testing."
+  },
+  {
+    "id": "netsec-l1-007",
+    "topic": "Network Recon & Scanning",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Why do defenders try to reduce their 'attack surface'?",
+    "options": {
+      "A": "Fewer exposed services means fewer ways for an attacker to get in",
+      "B": "It makes the network faster only",
+      "C": "It removes the need for passwords",
+      "D": "It hides the company from customers"
+    },
+    "correct_answer": "A",
+    "explanation": "Closing unused ports and services removes entry points an attacker could exploit."
+  },
+  {
+    "id": "netsec-l1-008",
+    "topic": "Firewalls & Segmentation",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does a firewall primarily do?",
+    "options": {
+      "A": "Allow or block network traffic based on rules",
+      "B": "Store user passwords",
+      "C": "Compress images",
+      "D": "Back up the database"
+    },
+    "correct_answer": "A",
+    "explanation": "A firewall enforces a policy on which traffic may pass between networks."
+  },
+  {
+    "id": "netsec-l1-009",
+    "topic": "Firewalls & Segmentation",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does a 'default-deny' firewall policy mean?",
+    "options": {
+      "A": "Block all traffic except what is explicitly allowed",
+      "B": "Allow all traffic except a short block list",
+      "C": "Deny traffic only at night",
+      "D": "Allow traffic only from the internet"
+    },
+    "correct_answer": "A",
+    "explanation": "Default-deny fails closed: anything not explicitly permitted is blocked."
+  },
+  {
+    "id": "netsec-l1-010",
+    "topic": "Firewalls & Segmentation",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "How does network segmentation improve security?",
+    "options": {
+      "A": "It limits how far an attacker can move between systems",
+      "B": "It makes all systems share one password",
+      "C": "It removes the need for a firewall",
+      "D": "It encrypts email"
+    },
+    "correct_answer": "A",
+    "explanation": "Segmentation contains a breach to one zone instead of the whole network."
+  },
+  {
+    "id": "netsec-l1-011",
+    "topic": "IDS/IPS & Monitoring",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does an Intrusion Detection System (IDS) do?",
+    "options": {
+      "A": "Detects and alerts on suspicious network activity",
+      "B": "Encrypts all traffic by default",
+      "C": "Assigns IP addresses",
+      "D": "Hosts the company website"
+    },
+    "correct_answer": "A",
+    "explanation": "An IDS monitors traffic or hosts and raises alerts on likely malicious behavior."
+  },
+  {
+    "id": "netsec-l1-012",
+    "topic": "IDS/IPS & Monitoring",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What is the key difference between an IDS and an IPS?",
+    "options": {
+      "A": "An IPS can block traffic; an IDS only alerts",
+      "B": "An IDS is always hardware; an IPS is always software",
+      "C": "An IPS only works on weekends",
+      "D": "There is no difference"
+    },
+    "correct_answer": "A",
+    "explanation": "An IPS sits inline and can drop malicious traffic, while an IDS is passive and alert-only."
+  },
+  {
+    "id": "netsec-l1-013",
+    "topic": "IDS/IPS & Monitoring",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which pattern is most worth alerting on as a possible attack?",
+    "options": {
+      "A": "One host making many connection attempts to sequential ports",
+      "B": "A user loading their email once",
+      "C": "A scheduled nightly backup",
+      "D": "A single DNS lookup for a known site"
+    },
+    "correct_answer": "A",
+    "explanation": "Sweeping many ports from one source is a classic port-scan signature."
+  },
+  {
+    "id": "netsec-l1-014",
+    "topic": "MITM & Spoofing",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does a man-in-the-middle (MITM) attacker do?",
+    "options": {
+      "A": "Secretly intercepts or relays traffic between two parties",
+      "B": "Speeds up the connection for both sides",
+      "C": "Backs up the traffic for the user",
+      "D": "Only reads public web pages"
+    },
+    "correct_answer": "A",
+    "explanation": "A MITM positions between two endpoints to read or modify their communication."
+  },
+  {
+    "id": "netsec-l1-015",
+    "topic": "MITM & Spoofing",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which defense makes MITM on web traffic much harder?",
+    "options": {
+      "A": "HTTPS/TLS with certificate validation",
+      "B": "Using a shorter URL",
+      "C": "Turning off cookies",
+      "D": "Increasing the screen brightness"
+    },
+    "correct_answer": "A",
+    "explanation": "Validated TLS gives an encrypted, authenticated channel an interceptor cannot silently read or alter."
+  },
+  {
+    "id": "netsec-l1-016",
+    "topic": "MITM & Spoofing",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Why is joining a login session over public Wi-Fi risky?",
+    "options": {
+      "A": "Others on the network may intercept unencrypted traffic",
+      "B": "Public Wi-Fi always installs viruses",
+      "C": "It permanently changes your IP",
+      "D": "It deletes your browser history"
+    },
+    "correct_answer": "A",
+    "explanation": "On shared networks, traffic that is not encrypted can be captured by other users nearby."
+  }
+]

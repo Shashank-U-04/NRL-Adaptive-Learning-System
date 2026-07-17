@@ -23,18 +23,30 @@ def test_alembic_config_exists() -> None:
     assert (MIGRATIONS_DIR / "script.py.mako").is_file()
 
 
-def test_first_revision_loads_cleanly() -> None:
-    """The 0001 file must import without side-effects and declare a revision id."""
-    rev = MIGRATIONS_DIR / "versions" / "0001_add_source_question_id.py"
+def _load_revision(filename: str, module_id: str):
+    rev = MIGRATIONS_DIR / "versions" / filename
     assert rev.is_file()
-
-    spec = importlib.util.spec_from_file_location("nrl_mig_0001", rev)
+    spec = importlib.util.spec_from_file_location(module_id, rev)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    return module
 
-    assert getattr(module, "revision", None) == "0001_add_source_question_id"
+
+def test_baseline_revision_is_base() -> None:
+    """0000_baseline is the root of the chain and creates the schema."""
+    module = _load_revision("0000_baseline.py", "cyberops_mig_0000")
+    assert getattr(module, "revision", None) == "0000_baseline"
     assert getattr(module, "down_revision", "missing") is None
+    assert callable(getattr(module, "upgrade", None))
+    assert callable(getattr(module, "downgrade", None))
+
+
+def test_first_revision_loads_cleanly() -> None:
+    """0001 must import without side-effects and chain onto the baseline."""
+    module = _load_revision("0001_add_source_question_id.py", "cyberops_mig_0001")
+    assert getattr(module, "revision", None) == "0001_add_source_question_id"
+    assert getattr(module, "down_revision", "missing") == "0000_baseline"
     assert callable(getattr(module, "upgrade", None))
     assert callable(getattr(module, "downgrade", None))
 

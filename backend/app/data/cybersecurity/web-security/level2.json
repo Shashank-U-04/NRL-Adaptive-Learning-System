@@ -178,5 +178,65 @@
     },
     "correct_answer": "A",
     "explanation": "Regenerating the session ID helps prevent session fixation."
+  },
+  {
+    "id": "websec-l2-013",
+    "topic": "CSRF",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "How does the SameSite cookie attribute help reduce CSRF?",
+    "options": {
+      "A": "It stops the browser from attaching the cookie to most cross-site requests",
+      "B": "It encrypts the cookie value at rest",
+      "C": "It shortens the session lifetime to zero",
+      "D": "It hides the cookie from the server"
+    },
+    "correct_answer": "A",
+    "explanation": "SameSite=Lax or Strict prevents the session cookie from riding along on cross-site requests, which are the vehicle for CSRF."
+  },
+  {
+    "id": "websec-l2-014",
+    "topic": "CSRF",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why must anti-CSRF tokens be validated on the server for each state-changing request?",
+    "options": {
+      "A": "So a forged request that lacks the correct token is rejected",
+      "B": "So pages load faster",
+      "C": "So the token can be logged in the URL",
+      "D": "So the browser can cache the response"
+    },
+    "correct_answer": "A",
+    "explanation": "The token only protects anything if the server actually checks it and rejects requests without a matching value."
+  },
+  {
+    "id": "websec-l2-015",
+    "topic": "Broken Access Control",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Where must authorization checks be enforced?",
+    "options": {
+      "A": "On the server for every sensitive request",
+      "B": "Only in the front-end by hiding buttons",
+      "C": "Only at login, once per session",
+      "D": "Only inside the database backup job"
+    },
+    "correct_answer": "A",
+    "explanation": "Hiding UI controls is not enforcement; the server must re-check permission on each request since clients can craft any request."
+  },
+  {
+    "id": "websec-l2-016",
+    "topic": "Broken Access Control",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "An admin-only endpoint has no server-side role check because it is not linked in the normal UI. What is the risk?",
+    "options": {
+      "A": "Missing function-level access control lets any user call it directly",
+      "B": "The endpoint will run slower",
+      "C": "Search engines cannot index it",
+      "D": "It only affects mobile users"
+    },
+    "correct_answer": "A",
+    "explanation": "Relying on an unlinked URL is security through obscurity; without a role check, anyone who finds the path can invoke it."
   }
 ]

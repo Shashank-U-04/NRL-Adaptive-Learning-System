@@ -4,15 +4,13 @@ Adds a nullable ``source_question_id`` column to ``question_attempts`` so
 attempts on static JSON dataset questions retain traceability without a
 foreign key into the (empty-for-JSON) ``questions`` table.
 
-This is the project's FIRST Alembic revision. It assumes the rest of the
-schema already exists from earlier ``create_all()`` runs. If your
-environment is brand-new and the rest of the tables do not exist yet,
-run the app once with ``AUTO_CREATE_TABLES=true`` (or run ``init_db``
-explicitly) to create the base schema, then ``alembic stamp head`` to
-mark this revision applied without re-running the ALTER.
+This revision applies on top of ``0000_baseline`` (which creates the full
+schema). The column guard below keeps it safe to re-run on a database whose
+schema was instead bootstrapped via ``create_all()`` — in that case the
+column may already exist and the migration no-ops.
 
 Revision ID: 0001_add_source_question_id
-Revises:
+Revises: 0000_baseline
 Create Date: 2026-05-28
 """
 from __future__ import annotations
@@ -24,7 +22,7 @@ import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
 revision: str = "0001_add_source_question_id"
-down_revision: Union[str, None] = None
+down_revision: Union[str, None] = "0000_baseline"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

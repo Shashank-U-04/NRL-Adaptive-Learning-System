@@ -27,29 +27,30 @@ alembic downgrade -1
 
 ### Brand-new database
 
-```bash
-# 1. Create all tables (one-time bootstrap)
-AUTO_CREATE_TABLES=true python -c "import asyncio; from app.core.database import init_db; asyncio.run(init_db())"
-
-# 2. Mark the schema as up-to-date so alembic doesn't try to re-add columns
-alembic stamp head
-```
-
-### Existing database (already created via `create_all()`)
-
-Use this path on environments that have run the app before Alembic was
-introduced.
+A single command builds the entire schema — `0000_baseline` creates every
+table, then the later revisions apply on top:
 
 ```bash
-# Apply only the changes that aren't already in place. Migration 0001
-# uses a column-presence check, so it's safe to run on a DB whose models
-# have already been create_all'd with the new column.
 alembic upgrade head
 ```
 
-The first migration adds `question_attempts.source_question_id` and is
-idempotent — it inspects the table first and skips the `ALTER` when the
-column already exists.
+No `create_all` + `stamp` bootstrap is needed anymore. (You still run
+`python seed.py` afterwards to load topics/modules/questions.)
+
+### Existing database (already created via `create_all()`)
+
+Use this path on environments that ran the app before Alembic was introduced.
+`alembic upgrade head` is safe here too: `0000_baseline` detects the existing
+`users` table and no-ops, and the later revisions use column-presence checks,
+so nothing is re-created or duplicated.
+
+```bash
+alembic upgrade head
+```
+
+The baseline is guarded (skips when `users` already exists), and migration
+0001 adds `question_attempts.source_question_id` idempotently — it inspects
+the table first and skips the `ALTER` when the column already exists.
 
 ## Plain-SQL alternative
 

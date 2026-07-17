@@ -1,12 +1,13 @@
-import { AnalysisLab } from "./types";
+import { Lab } from "./types";
 
-// Starter analysis labs. Each is fully self-contained and safe — the student
-// inspects the artifact to find the answer, then submits the flag. Add more
-// by appending to this array; the hub renders whatever is here.
+// Starter labs across three archetypes (analysis / terminal / web), all fully
+// self-contained and safe. The hub renders whatever is in LABS; add more by
+// appending. Each lab's `kind` selects which interactive component renders.
 
-export const LABS: AnalysisLab[] = [
+export const LABS: Lab[] = [
   {
     id: "auth-log-bruteforce",
+    kind: "analysis",
     title: "Brute Force in the Auth Log",
     category: "forensics",
     difficulty: "easy",
@@ -46,6 +47,7 @@ Jul 12 03:02:30 web-01 sshd[3129]: pam_unix(sshd:session): session opened for us
   },
   {
     id: "login-php-sqli",
+    kind: "analysis",
     title: "The Query That Trusts Too Much",
     category: "code-review",
     difficulty: "medium",
@@ -92,6 +94,7 @@ if (mysqli_num_rows($result) > 0) {
   },
   {
     id: "http-plaintext-creds",
+    kind: "analysis",
     title: "Credentials in the Clear",
     category: "network",
     difficulty: "easy",
@@ -134,8 +137,259 @@ username=jordan.p&password=Sunshine2019!`,
       "Because the login was served over HTTP, the POST body — including password=Sunshine2019! — travelled unencrypted and anyone on the network could read it. The fix is HTTPS everywhere (HSTS), so credentials are never sent in plaintext.",
     skills: ["Packet analysis", "Plaintext protocols", "TLS / HTTPS"],
   },
+  {
+    id: "port-scan-firewall-log",
+    kind: "analysis",
+    title: "Spot the Port Scan",
+    category: "network",
+    difficulty: "easy",
+    points: 110,
+    brief:
+      "A perimeter firewall log was exported after the IDS flagged unusual activity. One source address is sweeping across many ports on a single server in seconds — a classic reconnaissance scan.",
+    objective:
+      "Identify the scanning source IP — the one address that hit many different ports in a short burst. Submit it as the flag.",
+    artifacts: [
+      {
+        kind: "log",
+        label: "fw-connections.log",
+        content: `10:02:11 ALLOW 10.0.8.20 -> 10.0.8.5:443  (established, web)
+10:02:12 ALLOW 10.0.8.34 -> 10.0.8.5:443  (established, web)
+10:02:13 DROP  198.51.100.66 -> 10.0.8.5:20
+10:02:13 DROP  198.51.100.66 -> 10.0.8.5:21
+10:02:13 DROP  198.51.100.66 -> 10.0.8.5:22
+10:02:13 DROP  198.51.100.66 -> 10.0.8.5:23
+10:02:13 DROP  198.51.100.66 -> 10.0.8.5:25
+10:02:14 DROP  198.51.100.66 -> 10.0.8.5:53
+10:02:14 ALLOW 198.51.100.66 -> 10.0.8.5:80
+10:02:14 DROP  198.51.100.66 -> 10.0.8.5:110
+10:02:14 DROP  198.51.100.66 -> 10.0.8.5:143
+10:02:14 ALLOW 198.51.100.66 -> 10.0.8.5:443
+10:02:15 DROP  198.51.100.66 -> 10.0.8.5:445
+10:02:15 DROP  198.51.100.66 -> 10.0.8.5:3306
+10:02:15 DROP  198.51.100.66 -> 10.0.8.5:3389
+10:02:16 ALLOW 10.0.8.20 -> 10.0.8.5:443  (established, web)`,
+      },
+    ],
+    hints: [
+      "Group the lines by source IP. Normal clients touch one service; a scanner touches many ports fast.",
+      "One address hits ports 20, 21, 22, 23, 25, 53, 80, 110, 143, 443, 445, 3306, 3389 in about five seconds.",
+      "The scanner is 198.51.100.66 — wrap it in the flag format.",
+    ],
+    flag: "CYBEROPS{198.51.100.66}",
+    flagFormat: "CYBEROPS{ip.add.re.ss}",
+    explanation:
+      "198.51.100.66 connected to thirteen different ports on 10.0.8.5 within ~5 seconds — a textbook port sweep, most of it dropped by the firewall's default-deny rules. The other IPs made single, established web connections (normal). In response you'd rate-limit or block the source, confirm nothing on 80/443 was successfully abused, and make sure only intended ports are reachable. This is why IDS alerting on many-ports-from-one-host and a default-deny firewall matter.",
+    skills: ["Log analysis", "Port-scan detection", "IDS/IPS", "Firewall policy"],
+  },
+
+  // ── Terminal archetype ──────────────────────────────────────────────
+  {
+    id: "recon-open-port",
+    kind: "terminal",
+    title: "Recon: Find the Hidden Service",
+    category: "network",
+    difficulty: "medium",
+    points: 160,
+    brief:
+      "You have shell access to a jump box on an authorised engagement. A target host (10.10.10.5) is running a service on a non-standard port, and its banner leaks a secret. Enumerate the host and grab it.",
+    objective:
+      "Scan the target, identify the service on the high port, read its HTTP response, and submit the flag hidden in the banner.",
+    shellUser: "analyst@kali",
+    cwd: "~",
+    intro:
+      "CyberOps simulated shell — offline, safe, scripted. Type 'help' for the commands available in this lab.\nTarget in scope: 10.10.10.5",
+    commands: [
+      {
+        pattern: "^whoami$",
+        output: "analyst",
+      },
+      {
+        pattern: "^(ls|ls -la)$",
+        output: "engagement-notes.txt  scope.txt  wordlists/",
+      },
+      {
+        pattern: "^cat\\s+scope\\.txt$",
+        output: "AUTHORISED SCOPE\n  10.10.10.5   (single host, black-box)\nRules: recon + banner grab only. No exploitation.",
+      },
+      {
+        pattern: "^nmap(\\s+-[a-zA-Z]+)*\\s+10\\.10\\.10\\.5$",
+        output:
+          "Starting Nmap 7.94 ( https://nmap.org )\nNmap scan report for 10.10.10.5\nHost is up (0.011s latency).\nNot shown: 997 closed tcp ports\nPORT     STATE SERVICE\n22/tcp   open  ssh\n80/tcp   open  http\n8080/tcp open  http-alt\n\nNmap done: 1 IP address (1 host up) scanned in 1.42s\nTip: re-run with -sV to fingerprint service versions.",
+      },
+      {
+        pattern: "^nmap\\s+-sV.*10\\.10\\.10\\.5$",
+        output:
+          "Starting Nmap 7.94 ( https://nmap.org )\nNmap scan report for 10.10.10.5\nPORT     STATE SERVICE  VERSION\n22/tcp   open  ssh      OpenSSH 8.9p1\n80/tcp   open  http     nginx 1.24.0\n8080/tcp open  http-alt Werkzeug/2.3 Python/3.11 (internal admin API)\n\nThe service on 8080 responds to plain HTTP. Try: curl http://10.10.10.5:8080/",
+      },
+      {
+        pattern: "^curl\\s+(-[a-zA-Z]+\\s+)*(http://)?10\\.10\\.10\\.5:8080/?$",
+        output:
+          "HTTP/1.1 200 OK\nServer: Werkzeug/2.3 Python/3.11\nContent-Type: text/html\n\n<html>\n  <head><title>Internal Admin API</title></head>\n  <body>\n    <h1>maintenance</h1>\n    <!-- build token: CYBEROPS{h1dd3n_h1gh_p0rt} -->\n  </body>\n</html>",
+      },
+      {
+        pattern: "^curl\\s+(-[a-zA-Z]+\\s+)*(http://)?10\\.10\\.10\\.5(:80)?/?$",
+        output:
+          "HTTP/1.1 200 OK\nServer: nginx/1.24.0\nContent-Type: text/html\n\n<html><body><h1>Welcome</h1><p>Nothing to see here.</p></body></html>",
+      },
+      {
+        pattern: "^ssh\\b",
+        output: "Permission denied (publickey). Scope is recon only — no login required.",
+      },
+    ],
+    suggested: [
+      "cat scope.txt",
+      "nmap 10.10.10.5",
+      "nmap -sV 10.10.10.5",
+      "curl http://10.10.10.5:8080/",
+    ],
+    fallback: "command not found (this is a scripted lab). Type 'help' to see what's available.",
+    hints: [
+      "Start broad: run nmap against 10.10.10.5 to see which ports are open.",
+      "The interesting one is 8080. Fingerprint versions with 'nmap -sV', then talk to it over HTTP.",
+      "curl the service on port 8080 and read the raw HTML — the flag is tucked in an HTML comment.",
+    ],
+    flag: "CYBEROPS{h1dd3n_h1gh_p0rt}",
+    flagFormat: "CYBEROPS{...}",
+    explanation:
+      "Basic enumeration wins: nmap revealed a service on non-standard port 8080, '-sV' fingerprinted it as an internal admin API over plain HTTP, and curling it exposed a build token leaked in an HTML comment. Lessons: don't run internal services on plaintext HTTP, never leave secrets in source/comments served to clients, and firewall non-public ports.",
+    skills: ["Recon & enumeration", "nmap", "Banner grabbing", "HTTP inspection"],
+  },
+
+  // ── Web archetype (live mock target) ────────────────────────────────
+  {
+    id: "sqli-login-bypass",
+    kind: "web",
+    title: "Bypass the Login (SQLi)",
+    category: "web",
+    difficulty: "easy",
+    points: 140,
+    brief:
+      "TrustBank's login page builds its SQL query by pasting your input straight into the statement. This is a safe replica — attack it directly in the browser frame below and log in as admin without knowing the password.",
+    objective:
+      "Craft an input that makes the authentication query always true, log in, and submit the flag shown on the admin page.",
+    scenario: "sqli-login",
+    appName: "TrustBank",
+    url: "http://trustbank.local/login",
+    fields: [
+      { name: "username", label: "Username", type: "text", placeholder: "e.g. admin" },
+      { name: "password", label: "Password", type: "password", placeholder: "••••••••" },
+    ],
+    successMessage: "Authenticated as admin",
+    hints: [
+      "The server runs: SELECT * FROM users WHERE username='<you>' AND password='<you>'. Watch the query log update as you type.",
+      "Close the username quote and add a condition that's always true, e.g. a tautology with OR.",
+      "Try username:  ' OR '1'='1   and any password. The query becomes always-true and returns the first user.",
+    ],
+    flag: "CYBEROPS{no_prepared_statements}",
+    flagFormat: "CYBEROPS{...}",
+    explanation:
+      "Entering ' OR '1'='1 closed the username string and appended an always-true OR, so the WHERE clause matched every row and the app logged you in as the first user (admin) — no password needed. The query log made the concatenation visible. The fix is parameterised/prepared statements that bind input as data, never as SQL, plus least-privilege DB accounts.",
+    skills: ["SQL injection", "Authentication bypass", "Web exploitation"],
+  },
+  {
+    id: "xss-reflected-search",
+    kind: "web",
+    title: "Reflected XSS in Search",
+    category: "web",
+    difficulty: "easy",
+    points: 140,
+    brief:
+      "ShopNest's product search echoes your query straight back onto the results page without encoding it. This is a safe replica — craft a search term that runs your own JavaScript in the page.",
+    objective:
+      "Submit a payload that gets executed as script (not shown as text). When it fires, the page reveals the flag.",
+    scenario: "xss-search",
+    appName: "ShopNest",
+    url: "http://shopnest.local/search",
+    fields: [
+      { name: "q", label: "Search", type: "text", placeholder: "Search products…" },
+    ],
+    successMessage: "Reflected XSS confirmed.",
+    hints: [
+      "Search for a plain word first and read the 'HTML the server returned' panel — your input lands inside a <p> tag with no escaping.",
+      "If you can inject raw HTML, you can inject a <script> tag or an element with an event handler.",
+      "Try:  <script>alert(1)</script>  or  <img src=x onerror=alert(1)>  — either one breaks out of the text and executes.",
+    ],
+    flag: "CYBEROPS{r3fl3ct3d_xss_no_encoding}",
+    flagFormat: "CYBEROPS{...}",
+    explanation:
+      "The search term was pasted into the results HTML without output encoding, so a <script> tag (or an onerror handler on a broken <img>) stopped being text and started being executable markup that ran in the victim's browser. Real impact: session-cookie theft, keylogging, or acting as the user. The fix is context-aware output encoding (HTML-encode reflected values so < becomes &lt;), plus a Content-Security-Policy that blocks inline script as defence in depth.",
+    skills: ["Cross-site scripting (XSS)", "Output encoding", "Web exploitation"],
+  },
+
+  // ── Terminal archetype (IDOR / broken access control) ───────────────
+  {
+    id: "idor-account-api",
+    kind: "terminal",
+    title: "IDOR: Read Another User's Account",
+    category: "web",
+    difficulty: "medium",
+    points: 160,
+    brief:
+      "On an authorised test you have a normal user account (id 1001) and a valid session token for QuickPay's API. The account endpoint takes an id in the URL but never checks that the id belongs to you. Walk the ids and pull data you shouldn't see.",
+    objective:
+      "Query the account API for your own record, then for a neighbouring id, and submit the flag exposed in the record that isn't yours.",
+    shellUser: "analyst@kali",
+    cwd: "~",
+    intro:
+      "CyberOps simulated shell — offline, safe, scripted. Type 'help' for the commands available in this lab.\nIn scope: https://api.quickpay.local  (your user id: 1001, token already exported as $TOKEN)",
+    commands: [
+      {
+        pattern: "^whoami$",
+        output: "analyst  (test account: user id 1001)",
+      },
+      {
+        pattern: "^(ls|ls -la)$",
+        output: "engagement-notes.txt  scope.txt",
+      },
+      {
+        pattern: "^cat\\s+scope\\.txt$",
+        output:
+          "AUTHORISED SCOPE\n  https://api.quickpay.local/*   (authenticated API testing approved)\nYou are user id 1001. Test for broken object-level authorisation (IDOR).",
+      },
+      {
+        pattern: "^echo\\s+\\$TOKEN$",
+        output: "eyJhbGciOiJIUzI1NiJ9.session-for-user-1001.stub-token",
+      },
+      {
+        pattern: "^curl\\s+.*api\\.quickpay\\.local/accounts/1001/?(\\s.*)?$",
+        output:
+          "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\n  \"id\": 1001,\n  \"name\": \"You (test user)\",\n  \"email\": \"analyst@quickpay.local\",\n  \"balance\": \"$412.09\",\n  \"note\": \"This is your own record — now try a neighbouring id.\"\n}",
+      },
+      {
+        pattern: "^curl\\s+.*api\\.quickpay\\.local/accounts/1002/?(\\s.*)?$",
+        output:
+          "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\n  \"id\": 1002,\n  \"name\": \"Priya Nair\",\n  \"email\": \"priya.nair@quickpay.local\",\n  \"balance\": \"$8,730.55\",\n  \"recovery_flag\": \"CYBEROPS{1d0r_no_0wnership_ch3ck}\"\n}",
+      },
+      {
+        pattern: "^curl\\s+.*api\\.quickpay\\.local/accounts/100[3-9]/?(\\s.*)?$",
+        output:
+          "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\n  \"id\": \"…\",\n  \"name\": \"another customer\",\n  \"balance\": \"redacted for this lab\",\n  \"hint\": \"The record you want is id 1002.\"\n}",
+      },
+      {
+        pattern: "^curl\\b",
+        output:
+          "curl: try the account endpoint, e.g.  curl -H \"Authorization: Bearer $TOKEN\" https://api.quickpay.local/accounts/1001",
+      },
+    ],
+    suggested: [
+      "cat scope.txt",
+      'curl -H "Authorization: Bearer $TOKEN" https://api.quickpay.local/accounts/1001',
+      'curl -H "Authorization: Bearer $TOKEN" https://api.quickpay.local/accounts/1002',
+    ],
+    fallback: "command not found (this is a scripted lab). Type 'help' to see what's available.",
+    hints: [
+      "First pull your own record: curl the /accounts/1001 endpoint with your Authorization header.",
+      "The id in the URL is the only thing deciding whose data you get — and the server never checks it's yours. Increment it.",
+      "curl /accounts/1002 with the same token; the flag is in that record's recovery_flag field.",
+    ],
+    flag: "CYBEROPS{1d0r_no_0wnership_ch3ck}",
+    flagFormat: "CYBEROPS{...}",
+    explanation:
+      "The API authenticated you (a valid token) but never authorised the specific object — it returned whatever account id was in the URL without checking you own it. That's an Insecure Direct Object Reference / broken object-level authorisation: changing 1001 to 1002 leaked another customer's data. The fix is a server-side ownership check on every request (does the authenticated user own or have a role permitting this object?), never trusting the client-supplied id, and denying by default.",
+    skills: ["Broken access control", "IDOR / BOLA", "API security", "Authorisation testing"],
+  },
 ];
 
-export function getLabById(id: string): AnalysisLab | undefined {
+export function getLabById(id: string): Lab | undefined {
   return LABS.find((l) => l.id === id);
 }

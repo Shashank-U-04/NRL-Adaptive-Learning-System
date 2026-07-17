@@ -178,5 +178,65 @@
     },
     "correct_answer": "A",
     "explanation": "Modern password hashes are intentionally slow and salted to resist offline cracking."
+  },
+  {
+    "id": "websec-l3-013",
+    "topic": "CSRF",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why can a login CSRF be harmful even though no victim data is stolen directly?",
+    "options": {
+      "A": "It logs the victim into an attacker-controlled account so their later activity is captured",
+      "B": "It deletes the attacker's own account",
+      "C": "It disables TLS for the whole site",
+      "D": "It only changes the page language"
+    },
+    "correct_answer": "A",
+    "explanation": "Forcing the victim into the attacker's session can cause the victim to save payment details or history into an account the attacker controls."
+  },
+  {
+    "id": "websec-l3-014",
+    "topic": "CSRF",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why are state-changing actions exposed over GET especially prone to CSRF?",
+    "options": {
+      "A": "They can be triggered by simple cross-site tags like <img> or a link, with no script needed",
+      "B": "GET requests cannot carry cookies",
+      "C": "GET responses are never cached",
+      "D": "GET requests bypass the database"
+    },
+    "correct_answer": "A",
+    "explanation": "A GET side effect can be fired by embedding the URL in an image or link on any page, so state changes should require POST plus a CSRF token."
+  },
+  {
+    "id": "websec-l3-015",
+    "topic": "Broken Access Control",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "An API uses hard-to-guess UUIDs for object ids but still returns any object whose id is supplied. Why is this still broken access control?",
+    "options": {
+      "A": "Unguessable ids are obscurity, not authorization; without an ownership check it is still IDOR/BOLA",
+      "B": "UUIDs are always shorter than integers",
+      "C": "It only matters for GET requests",
+      "D": "UUIDs cannot be logged"
+    },
+    "correct_answer": "A",
+    "explanation": "Leaked, shared, or enumerated identifiers still work if the server never verifies the caller may access that object."
+  },
+  {
+    "id": "websec-l3-016",
+    "topic": "Broken Access Control",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Which control best prevents horizontal privilege escalation in an object API?",
+    "options": {
+      "A": "Verify on every request that the authenticated user owns or is permitted the requested object",
+      "B": "Return a 200 for all ids to avoid leaking which exist",
+      "C": "Move the id from the URL into a header",
+      "D": "Rate limit only the login endpoint"
+    },
+    "correct_answer": "A",
+    "explanation": "Per-request, per-object ownership/permission checks stop one user from reaching another user's records."
   }
 ]

@@ -8,6 +8,8 @@ import AppLayout from "@/components/AppLayout";
 import { LABS, getLabById } from "@/features/labs/labData";
 import LabCard from "@/features/labs/LabCard";
 import AnalysisLab from "@/features/labs/AnalysisLab";
+import TerminalLab from "@/features/labs/TerminalLab";
+import WebLab from "@/features/labs/WebLab";
 import EthicsGate from "@/features/labs/EthicsGate";
 import { getSolved, hasAcceptedEthics } from "@/features/labs/progress";
 
@@ -45,12 +47,20 @@ export default function LabsPage() {
         {!ethicsOk ? (
           <EthicsGate onAccept={() => setEthicsOk(true)} />
         ) : selectedLab ? (
-          <AnalysisLab
-            lab={selectedLab}
-            solvedInitially={solved.includes(selectedLab.id)}
-            onBack={() => setSelectedId(null)}
-            onSolved={(id) => setSolved((prev) => (prev.includes(id) ? prev : [...prev, id]))}
-          />
+          (() => {
+            const solvedInitially = solved.includes(selectedLab.id);
+            const onBack = () => setSelectedId(null);
+            const onSolved = (id: string) =>
+              setSolved((prev) => (prev.includes(id) ? prev : [...prev, id]));
+            switch (selectedLab.kind) {
+              case "terminal":
+                return <TerminalLab lab={selectedLab} solvedInitially={solvedInitially} onBack={onBack} onSolved={onSolved} />;
+              case "web":
+                return <WebLab lab={selectedLab} solvedInitially={solvedInitially} onBack={onBack} onSolved={onSolved} />;
+              default:
+                return <AnalysisLab lab={selectedLab} solvedInitially={solvedInitially} onBack={onBack} onSolved={onSolved} />;
+            }
+          })()
         ) : (
           <>
             {/* Header */}

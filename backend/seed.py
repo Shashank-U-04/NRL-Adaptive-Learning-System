@@ -250,9 +250,13 @@ async def seed() -> None:
         await session.commit()
         print(f"[OK] Added {added} new questions.")
 
-        # Seed learning modules (static content for each topic)
+        # Seed learning modules (static content for each topic). Re-running
+        # refreshes existing STATIC modules in place so curated content updates
+        # land without manual DB surgery; AI-generated modules are left untouched.
         modules_added = 0
+        modules_refreshed = 0
         for tid, title, _desc, _order in TOPICS:
+            content = build_static_module(tid, title)
             already = (
                 await session.execute(
                     select(LearningModule).where(
@@ -262,8 +266,11 @@ async def seed() -> None:
                 )
             ).scalar_one_or_none()
             if already:
+                # Only refresh modules we own (static/non-AI); never clobber AI content.
+                if not already.is_ai_generated and already.content != content:
+                    already.content = content
+                    modules_refreshed += 1
                 continue
-            content = build_static_module(tid, title)
             session.add(
                 LearningModule(
                     topic_id=tid,
@@ -274,7 +281,7 @@ async def seed() -> None:
             modules_added += 1
 
         await session.commit()
-        print(f"[OK] Added {modules_added} new learning modules.")
+        print(f"[OK] Added {modules_added} new learning modules, refreshed {modules_refreshed}.")
 
 
 if __name__ == "__main__":

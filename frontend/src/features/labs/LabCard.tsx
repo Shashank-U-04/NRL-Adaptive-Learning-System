@@ -2,10 +2,10 @@
 
 import { motion } from "framer-motion";
 import { CheckCircle2, Flag, ChevronRight } from "lucide-react";
-import { AnalysisLab, CATEGORY_LABEL, DIFFICULTY_PILL } from "./types";
+import { Lab, CATEGORY_LABEL, DIFFICULTY_PILL, KIND_LABEL } from "./types";
 
 interface LabCardProps {
-  lab: AnalysisLab;
+  lab: Lab;
   solved: boolean;
   onOpen: (id: string) => void;
 }
@@ -27,7 +27,10 @@ export default function LabCard({ lab, solved, onOpen }: LabCardProps) {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-        <span className="chip active" style={{ cursor: "pointer" }}>{CATEGORY_LABEL[lab.category]}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <span className="chip active" style={{ cursor: "pointer" }}>{CATEGORY_LABEL[lab.category]}</span>
+          <span className="pill pill-violet">{KIND_LABEL[lab.kind]}</span>
+        </div>
         <span className={`pill ${DIFFICULTY_PILL[lab.difficulty]}`}>{lab.difficulty}</span>
       </div>
 

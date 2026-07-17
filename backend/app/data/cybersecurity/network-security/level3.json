@@ -1,0 +1,242 @@
+[
+  {
+    "id": "netsec-l3-001",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "What threat does certificate pinning specifically defend against?",
+    "options": {
+      "A": "A fraudulent but validly-signed certificate issued by a rogue or compromised CA",
+      "B": "A slow network connection",
+      "C": "A user choosing a weak password",
+      "D": "An expired session cookie"
+    },
+    "correct_answer": "A",
+    "explanation": "Pinning ties the app to a specific key/cert, so even a 'valid' cert from another CA is rejected."
+  },
+  {
+    "id": "netsec-l3-002",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why is the TLS 1.3 handshake both faster and safer than 1.2?",
+    "options": {
+      "A": "It uses fewer round trips and removes legacy insecure cipher and key-exchange options",
+      "B": "It sends the private key to the client",
+      "C": "It skips certificate checks",
+      "D": "It disables encryption after the first message"
+    },
+    "correct_answer": "A",
+    "explanation": "TLS 1.3 streamlines the handshake and mandates modern, forward-secret algorithms."
+  },
+  {
+    "id": "netsec-l3-003",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "What is the point of an OCSP or CRL check during TLS?",
+    "options": {
+      "A": "To verify the certificate has not been revoked before trusting it",
+      "B": "To measure connection latency",
+      "C": "To compress the certificate",
+      "D": "To rotate the user's password"
+    },
+    "correct_answer": "A",
+    "explanation": "Revocation checking catches certificates that were valid but have since been revoked (e.g., key compromise)."
+  },
+  {
+    "id": "netsec-l3-004",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Perfect forward secrecy in TLS relies on which mechanism?",
+    "options": {
+      "A": "Ephemeral key exchange such as ECDHE, generating a fresh key per session",
+      "B": "Reusing one static RSA key for every session",
+      "C": "Storing session keys in the certificate",
+      "D": "Disabling the handshake"
+    },
+    "correct_answer": "A",
+    "explanation": "Ephemeral Diffie-Hellman produces per-session keys that are not recoverable from the long-term key."
+  },
+  {
+    "id": "netsec-l3-005",
+    "topic": "Network Recon & Scanning",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why might an attacker deliberately use slow, timed scans?",
+    "options": {
+      "A": "To stay under rate-based thresholds and evade IDS detection",
+      "B": "To finish scanning faster",
+      "C": "To use more bandwidth on purpose",
+      "D": "To make the scan easier to detect"
+    },
+    "correct_answer": "A",
+    "explanation": "Spacing probes out avoids tripping volume-based detection rules."
+  },
+  {
+    "id": "netsec-l3-006",
+    "topic": "Network Recon & Scanning",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "From a defender's view, why is an accurate asset inventory a security control?",
+    "options": {
+      "A": "You cannot patch or protect exposed services you do not know exist",
+      "B": "Inventories make the network faster",
+      "C": "Inventories replace firewalls",
+      "D": "Inventories encrypt traffic"
+    },
+    "correct_answer": "A",
+    "explanation": "Unknown or forgotten hosts are unmonitored and unpatched, making them easy targets."
+  },
+  {
+    "id": "netsec-l3-007",
+    "topic": "Network Recon & Scanning",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "What does 'banner grabbing' typically reveal to an attacker?",
+    "options": {
+      "A": "Service and version details useful for finding matching exploits",
+      "B": "The administrator's password",
+      "C": "The physical location of the server room",
+      "D": "The encryption key of the session"
+    },
+    "correct_answer": "A",
+    "explanation": "Banners often leak software names and versions, guiding targeted vulnerability lookups."
+  },
+  {
+    "id": "netsec-l3-008",
+    "topic": "Firewalls & Segmentation",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "How does a stateful firewall differ from a stateless one?",
+    "options": {
+      "A": "It tracks connection state and context, not just individual packets against static rules",
+      "B": "It never inspects packets",
+      "C": "It only works on wireless networks",
+      "D": "It cannot block anything"
+    },
+    "correct_answer": "A",
+    "explanation": "Stateful inspection follows the connection lifecycle, allowing return traffic while blocking unsolicited packets."
+  },
+  {
+    "id": "netsec-l3-009",
+    "topic": "Firewalls & Segmentation",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why can allow-listing permitted outbound destinations beat IP block-lists for stopping C2?",
+    "options": {
+      "A": "Malware can rotate through many IPs, so controlling what is allowed out is more robust than chasing bad IPs",
+      "B": "Block-lists never expire",
+      "C": "Allow-lists disable logging",
+      "D": "IP block-lists encrypt traffic"
+    },
+    "correct_answer": "A",
+    "explanation": "Attacker infrastructure changes constantly; a default-deny egress allow-list is harder to evade."
+  },
+  {
+    "id": "netsec-l3-010",
+    "topic": "Firewalls & Segmentation",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "What is the core risk of a flat (unsegmented) network?",
+    "options": {
+      "A": "One compromised host can reach nearly everything, enabling easy lateral movement",
+      "B": "It is impossible to connect to the internet",
+      "C": "It forces every host to use TLS",
+      "D": "It automatically blocks all scans"
+    },
+    "correct_answer": "A",
+    "explanation": "Without internal boundaries, a single foothold gives broad access across the environment."
+  },
+  {
+    "id": "netsec-l3-011",
+    "topic": "IDS/IPS & Monitoring",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "What is a real risk of deploying an inline IPS that is poorly tuned?",
+    "options": {
+      "A": "It can block legitimate traffic, causing an availability impact",
+      "B": "It makes traffic unencrypted",
+      "C": "It cannot generate any alerts",
+      "D": "It only affects printers"
+    },
+    "correct_answer": "A",
+    "explanation": "Because an IPS acts on traffic, false positives translate directly into blocked legitimate connections."
+  },
+  {
+    "id": "netsec-l3-012",
+    "topic": "IDS/IPS & Monitoring",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why combine host-based (HIDS) and network-based (NIDS) detection?",
+    "options": {
+      "A": "Network sensors miss host-only activity, and hosts miss the broader network view; together they cover more",
+      "B": "They are the same thing",
+      "C": "HIDS replaces the need for patching",
+      "D": "NIDS can read any encrypted payload"
+    },
+    "correct_answer": "A",
+    "explanation": "Each vantage point sees what the other cannot, so layered detection reduces blind spots."
+  },
+  {
+    "id": "netsec-l3-013",
+    "topic": "IDS/IPS & Monitoring",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why does widespread encryption complicate network intrusion detection?",
+    "options": {
+      "A": "NIDS cannot inspect payloads it cannot decrypt, so it relies more on metadata and endpoint visibility",
+      "B": "Encryption makes all attacks stop",
+      "C": "Encryption disables logging",
+      "D": "Encryption makes packets larger than the link can carry"
+    },
+    "correct_answer": "A",
+    "explanation": "Encrypted payloads hide content from passive sensors, shifting detection toward flow metadata and host telemetry."
+  },
+  {
+    "id": "netsec-l3-014",
+    "topic": "MITM & Spoofing",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "How does HSTS preloading help against SSL-stripping on a first visit?",
+    "options": {
+      "A": "The browser already refuses plain HTTP for the domain, so there is no initial HTTP request to strip",
+      "B": "It encrypts the user's password twice",
+      "C": "It disables the site's certificate",
+      "D": "It only helps after ten visits"
+    },
+    "correct_answer": "A",
+    "explanation": "A preloaded domain is hardcoded as HTTPS-only, removing the vulnerable first plaintext hop."
+  },
+  {
+    "id": "netsec-l3-015",
+    "topic": "MITM & Spoofing",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "What does 802.1X port-based access control primarily mitigate?",
+    "options": {
+      "A": "Unauthorized/rogue devices connecting to the LAN by requiring authentication before network access",
+      "B": "Weak website passwords",
+      "C": "Slow DNS resolution",
+      "D": "Expired TLS certificates"
+    },
+    "correct_answer": "A",
+    "explanation": "Authenticating devices at the port reduces rogue-device and some spoofing risks on the wired/wireless LAN."
+  },
+  {
+    "id": "netsec-l3-016",
+    "topic": "MITM & Spoofing",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why is DNSSEC relevant to spoofing attacks?",
+    "options": {
+      "A": "It cryptographically authenticates DNS responses, so forged records fail validation",
+      "B": "It encrypts the contents of every web page",
+      "C": "It speeds up TCP handshakes",
+      "D": "It replaces the need for firewalls"
+    },
+    "correct_answer": "A",
+    "explanation": "DNSSEC signs records so resolvers can detect and reject tampered or forged answers."
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "netsec-l2-001",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why are TLS 1.2 and 1.3 preferred over SSL 3.0 and TLS 1.0?",
+    "options": {
+      "A": "The older protocols have known weaknesses and are deprecated",
+      "B": "The older protocols are slower to type",
+      "C": "Newer versions remove the need for certificates",
+      "D": "Newer versions disable encryption for speed"
+    },
+    "correct_answer": "A",
+    "explanation": "Legacy SSL/early TLS have exploitable flaws (e.g., POODLE, BEAST) and should be disabled."
+  },
+  {
+    "id": "netsec-l2-002",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What does HTTP Strict Transport Security (HSTS) enforce?",
+    "options": {
+      "A": "Browsers connect to the site only over HTTPS, preventing downgrade to HTTP",
+      "B": "The server rejects all cookies",
+      "C": "Passwords are stored in plaintext",
+      "D": "The site loads without any encryption"
+    },
+    "correct_answer": "A",
+    "explanation": "HSTS tells browsers to refuse plain HTTP for the domain, blocking downgrade attacks."
+  },
+  {
+    "id": "netsec-l2-003",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What does forward secrecy give you if a server's long-term private key later leaks?",
+    "options": {
+      "A": "Past recorded sessions still cannot be decrypted",
+      "B": "All past sessions are instantly readable",
+      "C": "The certificate renews itself",
+      "D": "The server switches to HTTP"
+    },
+    "correct_answer": "A",
+    "explanation": "With ephemeral key exchange, each session key is independent, so old traffic stays protected."
+  },
+  {
+    "id": "netsec-l2-004",
+    "topic": "TLS & Encryption in Transit",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "A browser shows a certificate hostname-mismatch warning. What is the safe interpretation?",
+    "options": {
+      "A": "The certificate does not match the site; treat it as possible MITM or misconfiguration and do not proceed blindly",
+      "B": "It is always safe to click through",
+      "C": "The site is guaranteed compromised and must be reported to police",
+      "D": "The warning means the connection is faster"
+    },
+    "correct_answer": "A",
+    "explanation": "A mismatch can indicate interception or a broken config; it should be investigated, not ignored."
+  },
+  {
+    "id": "netsec-l2-005",
+    "topic": "Network Recon & Scanning",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why run a version scan (nmap -sV) after a basic port scan?",
+    "options": {
+      "A": "To fingerprint service versions and assess them against known vulnerabilities",
+      "B": "To delete the open ports",
+      "C": "To encrypt the target",
+      "D": "To change the target's IP address"
+    },
+    "correct_answer": "A",
+    "explanation": "Knowing exact service versions lets you match them to CVEs and prioritize testing."
+  },
+  {
+    "id": "netsec-l2-006",
+    "topic": "Network Recon & Scanning",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why must scanning stay within the authorized scope?",
+    "options": {
+      "A": "Scanning systems you are not authorized to test can be unlawful and harmful",
+      "B": "Out-of-scope scans run faster",
+      "C": "Scope only matters for web apps",
+      "D": "Scanning is always legal everywhere"
+    },
+    "correct_answer": "A",
+    "explanation": "Testing outside written authorization can breach law and contracts, regardless of intent."
+  },
+  {
+    "id": "netsec-l2-007",
+    "topic": "Network Recon & Scanning",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "A port reported as 'filtered' rather than 'closed' usually suggests what?",
+    "options": {
+      "A": "A firewall is dropping the probe packets",
+      "B": "The service is definitely running",
+      "C": "The host is offline",
+      "D": "The port is encrypted end to end"
+    },
+    "correct_answer": "A",
+    "explanation": "Filtered means no clear response, typically because a firewall silently drops the traffic."
+  },
+  {
+    "id": "netsec-l2-008",
+    "topic": "Firewalls & Segmentation",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What is the purpose of a DMZ (demilitarized zone) in a network?",
+    "options": {
+      "A": "Isolate public-facing services from the internal network",
+      "B": "Store all passwords in one place",
+      "C": "Give every host a public IP",
+      "D": "Disable the firewall for guests"
+    },
+    "correct_answer": "A",
+    "explanation": "A DMZ exposes only intended services and keeps a compromise from directly reaching internal systems."
+  },
+  {
+    "id": "netsec-l2-009",
+    "topic": "Firewalls & Segmentation",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What does egress (outbound) filtering primarily help prevent?",
+    "options": {
+      "A": "Data exfiltration and malware command-and-control traffic leaving the network",
+      "B": "Users reading internal email",
+      "C": "The firewall from starting",
+      "D": "Certificates from expiring"
+    },
+    "correct_answer": "A",
+    "explanation": "Controlling what may leave limits how a compromised host phones home or ships out data."
+  },
+  {
+    "id": "netsec-l2-010",
+    "topic": "Firewalls & Segmentation",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Micro-segmentation mainly reduces which risk?",
+    "options": {
+      "A": "Lateral movement between workloads inside the network",
+      "B": "The cost of TLS certificates",
+      "C": "The number of DNS lookups",
+      "D": "The size of log files"
+    },
+    "correct_answer": "A",
+    "explanation": "Fine-grained east-west controls stop a foothold from freely reaching other internal systems."
+  },
+  {
+    "id": "netsec-l2-011",
+    "topic": "IDS/IPS & Monitoring",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What is a key limitation of signature-based detection?",
+    "options": {
+      "A": "It struggles to catch novel attacks that have no known signature",
+      "B": "It cannot run on servers",
+      "C": "It only works with TLS 1.3",
+      "D": "It blocks all traffic by default"
+    },
+    "correct_answer": "A",
+    "explanation": "Signatures match known patterns, so unseen or obfuscated attacks can slip past."
+  },
+  {
+    "id": "netsec-l2-012",
+    "topic": "IDS/IPS & Monitoring",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "A common downside of anomaly-based detection is:",
+    "options": {
+      "A": "More false positives when legitimate traffic looks unusual",
+      "B": "It can never detect anything new",
+      "C": "It requires no baseline",
+      "D": "It only inspects encrypted payloads"
+    },
+    "correct_answer": "A",
+    "explanation": "Flagging deviations from a baseline can misfire on rare-but-legitimate activity, needing tuning."
+  },
+  {
+    "id": "netsec-l2-013",
+    "topic": "IDS/IPS & Monitoring",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why centralize logs into a SIEM?",
+    "options": {
+      "A": "To correlate events across many systems and spot multi-step attacks",
+      "B": "To delete logs faster",
+      "C": "To avoid needing any alerts",
+      "D": "To store logs only on each endpoint"
+    },
+    "correct_answer": "A",
+    "explanation": "Correlation across sources reveals patterns invisible in any single device's logs."
+  },
+  {
+    "id": "netsec-l2-014",
+    "topic": "MITM & Spoofing",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "How does ARP spoofing enable a man-in-the-middle position on a LAN?",
+    "options": {
+      "A": "It associates the attacker's MAC address with another host's IP so traffic is sent to the attacker",
+      "B": "It changes the victim's password",
+      "C": "It encrypts the victim's disk",
+      "D": "It disables the switch permanently"
+    },
+    "correct_answer": "A",
+    "explanation": "Forged ARP replies poison the mapping so the victim sends frames to the attacker instead of the gateway."
+  },
+  {
+    "id": "netsec-l2-015",
+    "topic": "MITM & Spoofing",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What is the goal of a protocol downgrade attack?",
+    "options": {
+      "A": "Force the use of a weaker protocol or cipher that is easier to break",
+      "B": "Upgrade the victim to the newest TLS",
+      "C": "Speed up the handshake safely",
+      "D": "Add a second certificate"
+    },
+    "correct_answer": "A",
+    "explanation": "By stripping strong options, the attacker pushes the connection to something exploitable."
+  },
+  {
+    "id": "netsec-l2-016",
+    "topic": "MITM & Spoofing",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What can DNS spoofing achieve?",
+    "options": {
+      "A": "Redirect a victim to an attacker-controlled server by returning a forged DNS answer",
+      "B": "Encrypt all of the victim's traffic",
+      "C": "Guarantee faster name resolution",
+      "D": "Replace the victim's operating system"
+    },
+    "correct_answer": "A",
+    "explanation": "A forged DNS response points the victim's lookup at the attacker's IP."
+  }
+]
