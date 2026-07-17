@@ -1,0 +1,242 @@
+[
+  {
+    "id": "authiam-l2-001",
+    "topic": "Authentication Basics",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why apply rate limiting or account lockout on a login endpoint?",
+    "options": {
+      "A": "To slow brute-force and password-spraying attacks",
+      "B": "To make the database larger",
+      "C": "To disable HTTPS",
+      "D": "To reveal valid usernames"
+    },
+    "correct_answer": "A",
+    "explanation": "Throttling failed attempts makes large-scale guessing slow and noisy."
+  },
+  {
+    "id": "authiam-l2-002",
+    "topic": "Authentication Basics",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why should a login return a generic 'invalid credentials' message?",
+    "options": {
+      "A": "To avoid revealing which usernames or emails exist",
+      "B": "To make the page load faster",
+      "C": "To store the password",
+      "D": "To skip MFA"
+    },
+    "correct_answer": "A",
+    "explanation": "Distinct errors enable account enumeration; a generic message hides which accounts exist."
+  },
+  {
+    "id": "authiam-l2-003",
+    "topic": "Authentication Basics",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why is SMS considered a weaker second factor than an authenticator app or hardware key?",
+    "options": {
+      "A": "It is vulnerable to SIM-swapping and interception",
+      "B": "It is too fast to use",
+      "C": "It cannot send numbers",
+      "D": "It encrypts the password"
+    },
+    "correct_answer": "A",
+    "explanation": "SMS can be intercepted or redirected via SIM swap; app/hardware factors are stronger."
+  },
+  {
+    "id": "authiam-l2-004",
+    "topic": "Sessions & Cookies",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why regenerate the session identifier immediately after login?",
+    "options": {
+      "A": "To prevent session fixation with a pre-set identifier",
+      "B": "To make the cookie larger",
+      "C": "To disable logout",
+      "D": "To share sessions between users"
+    },
+    "correct_answer": "A",
+    "explanation": "Issuing a fresh ID after authentication defeats fixation attacks using a known pre-login ID."
+  },
+  {
+    "id": "authiam-l2-005",
+    "topic": "Sessions & Cookies",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What does the SameSite cookie attribute primarily mitigate?",
+    "options": {
+      "A": "Cross-site request forgery, by limiting cross-site cookie sending",
+      "B": "SQL injection",
+      "C": "Weak password hashing",
+      "D": "TLS downgrade"
+    },
+    "correct_answer": "A",
+    "explanation": "SameSite=Lax/Strict stops the cookie from riding most cross-site requests, blunting CSRF."
+  },
+  {
+    "id": "authiam-l2-006",
+    "topic": "Sessions & Cookies",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "A secure app should invalidate a session:",
+    "options": {
+      "A": "On logout and after inactivity or absolute expiry",
+      "B": "Never, so users stay logged in forever",
+      "C": "Only when the server restarts",
+      "D": "Only if the user changes their avatar"
+    },
+    "correct_answer": "A",
+    "explanation": "Timely invalidation limits how long a stolen session remains usable."
+  },
+  {
+    "id": "authiam-l2-007",
+    "topic": "JWT & Tokens",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What is the danger of a server accepting a JWT with 'alg': 'none'?",
+    "options": {
+      "A": "Unsigned tokens are accepted, so anyone can forge claims",
+      "B": "Tokens become too large",
+      "C": "The server runs out of memory",
+      "D": "Nothing — it is safe"
+    },
+    "correct_answer": "A",
+    "explanation": "'alg: none' means no signature; a server that honors it will trust attacker-crafted tokens."
+  },
+  {
+    "id": "authiam-l2-008",
+    "topic": "JWT & Tokens",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why keep JWT access tokens short-lived?",
+    "options": {
+      "A": "To limit the window an attacker can use a stolen token",
+      "B": "To make them impossible to decode",
+      "C": "To avoid needing a signature",
+      "D": "To store more data in them"
+    },
+    "correct_answer": "A",
+    "explanation": "Short lifetimes bound the damage if a token leaks; refresh tokens renew access."
+  },
+  {
+    "id": "authiam-l2-009",
+    "topic": "JWT & Tokens",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why store tokens in an httpOnly cookie rather than localStorage?",
+    "options": {
+      "A": "httpOnly cookies are not readable by JavaScript, reducing XSS token theft",
+      "B": "localStorage is encrypted and cookies are not",
+      "C": "Cookies cannot be sent to the server",
+      "D": "localStorage expires instantly"
+    },
+    "correct_answer": "A",
+    "explanation": "Keeping tokens out of JS-accessible storage limits what an XSS payload can steal."
+  },
+  {
+    "id": "authiam-l2-010",
+    "topic": "JWT & Tokens",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What does refresh-token rotation add?",
+    "options": {
+      "A": "Detection of a stolen refresh token when the old one is reused",
+      "B": "A way to skip authentication",
+      "C": "Permanent tokens that never expire",
+      "D": "Storing tokens in the URL"
+    },
+    "correct_answer": "A",
+    "explanation": "Each refresh issues a new token and invalidates the family if a superseded token is reused."
+  },
+  {
+    "id": "authiam-l2-011",
+    "topic": "OAuth & SSO",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What does PKCE protect in an OAuth Authorization Code flow?",
+    "options": {
+      "A": "Against interception of the authorization code on public clients",
+      "B": "The server's disk from filling up",
+      "C": "The password from being hashed",
+      "D": "The database from injection"
+    },
+    "correct_answer": "A",
+    "explanation": "PKCE binds the code to the original requester via a code verifier/challenge."
+  },
+  {
+    "id": "authiam-l2-012",
+    "topic": "OAuth & SSO",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why must an OAuth server validate the redirect_uri exactly against a registered allow-list?",
+    "options": {
+      "A": "A loose match enables open-redirect theft of the auth code or token",
+      "B": "It speeds up the redirect",
+      "C": "It shortens the URL",
+      "D": "It encrypts the token"
+    },
+    "correct_answer": "A",
+    "explanation": "Exact redirect_uri matching prevents sending codes/tokens to an attacker-controlled URL."
+  },
+  {
+    "id": "authiam-l2-013",
+    "topic": "OAuth & SSO",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What does OpenID Connect (OIDC) add on top of OAuth 2.0?",
+    "options": {
+      "A": "An identity layer with an id_token for authentication",
+      "B": "A faster database",
+      "C": "A replacement for TLS",
+      "D": "Automatic password resets"
+    },
+    "correct_answer": "A",
+    "explanation": "OAuth handles authorization; OIDC adds standardized authentication and user identity."
+  },
+  {
+    "id": "authiam-l2-014",
+    "topic": "Authorization & RBAC",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Where must authorization checks be enforced?",
+    "options": {
+      "A": "On the server for every sensitive request",
+      "B": "Only by hiding buttons in the UI",
+      "C": "Only once at login",
+      "D": "Only in the database backup"
+    },
+    "correct_answer": "A",
+    "explanation": "Clients can craft any request, so the server must re-check permission each time."
+  },
+  {
+    "id": "authiam-l2-015",
+    "topic": "Authorization & RBAC",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "An Insecure Direct Object Reference (IDOR) is an example of:",
+    "options": {
+      "A": "Missing object-level authorization",
+      "B": "A weak password policy",
+      "C": "A TLS misconfiguration",
+      "D": "A slow database query"
+    },
+    "correct_answer": "A",
+    "explanation": "IDOR happens when the server returns an object without verifying the user may access it."
+  },
+  {
+    "id": "authiam-l2-016",
+    "topic": "Authorization & RBAC",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why prefer a deny-by-default authorization model?",
+    "options": {
+      "A": "A forgotten check fails closed instead of exposing data",
+      "B": "It makes the app faster",
+      "C": "It removes the need for roles",
+      "D": "It lets everyone in by default"
+    },
+    "correct_answer": "A",
+    "explanation": "Default-deny means missing rules block access rather than granting it."
+  }
+]

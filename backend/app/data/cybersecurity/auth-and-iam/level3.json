@@ -1,0 +1,242 @@
+[
+  {
+    "id": "authiam-l3-001",
+    "topic": "Authentication Basics",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why are passkeys / WebAuthn considered phishing-resistant?",
+    "options": {
+      "A": "They use origin-bound public-key credentials, so a fake site cannot use them",
+      "B": "They email the password to the user",
+      "C": "They rely on SMS codes",
+      "D": "They store the password in the URL"
+    },
+    "correct_answer": "A",
+    "explanation": "WebAuthn keys are scoped to the real origin and never reveal a reusable secret to a phishing page."
+  },
+  {
+    "id": "authiam-l3-002",
+    "topic": "Authentication Basics",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why check new passwords against known-breach lists?",
+    "options": {
+      "A": "To block already-compromised passwords that fuel credential stuffing",
+      "B": "To make login slower for everyone",
+      "C": "To store passwords in plaintext",
+      "D": "To disable MFA"
+    },
+    "correct_answer": "A",
+    "explanation": "Rejecting breached passwords reduces the success of reused-credential attacks."
+  },
+  {
+    "id": "authiam-l3-003",
+    "topic": "Authentication Basics",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Credential stuffing succeeds primarily because:",
+    "options": {
+      "A": "Users reuse the same password across many sites",
+      "B": "Passwords are always too long",
+      "C": "TLS is enabled",
+      "D": "Servers use bcrypt"
+    },
+    "correct_answer": "A",
+    "explanation": "Attackers replay username/password pairs leaked elsewhere against many services."
+  },
+  {
+    "id": "authiam-l3-004",
+    "topic": "Sessions & Cookies",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "A long-lived 'remember me' token is risky; a good mitigation is to:",
+    "options": {
+      "A": "Use rotating, individually revocable tokens with a stored selector",
+      "B": "Make it never expire",
+      "C": "Put it in the URL",
+      "D": "Share it across devices"
+    },
+    "correct_answer": "A",
+    "explanation": "Rotating, revocable persistent tokens limit the impact if one is stolen."
+  },
+  {
+    "id": "authiam-l3-005",
+    "topic": "Sessions & Cookies",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Binding a session to device/context signals mainly helps detect:",
+    "options": {
+      "A": "Session hijacking or token replay from a different environment",
+      "B": "Slow database queries",
+      "C": "Expired TLS certificates",
+      "D": "Weak CSS"
+    },
+    "correct_answer": "A",
+    "explanation": "Anomalies vs. the session's usual context can flag a stolen or replayed session."
+  },
+  {
+    "id": "authiam-l3-006",
+    "topic": "JWT & Tokens",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why must a server verify a JWT with the expected algorithm and key, not whatever the token declares?",
+    "options": {
+      "A": "To prevent algorithm-confusion forgery (e.g. RS256 downgraded to HS256)",
+      "B": "To make tokens shorter",
+      "C": "To avoid using a signature",
+      "D": "To store more claims"
+    },
+    "correct_answer": "A",
+    "explanation": "Trusting the token's declared alg lets an attacker sign with the public key as an HMAC secret."
+  },
+  {
+    "id": "authiam-l3-007",
+    "topic": "JWT & Tokens",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "A stateless JWT is difficult to:",
+    "options": {
+      "A": "Revoke before it expires, without a deny-list or short TTL",
+      "B": "Sign at all",
+      "C": "Send over HTTPS",
+      "D": "Decode by the server"
+    },
+    "correct_answer": "A",
+    "explanation": "Because the server keeps no session state, early revocation needs a block-list or very short lifetimes."
+  },
+  {
+    "id": "authiam-l3-008",
+    "topic": "JWT & Tokens",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why validate a JWT's 'aud' (audience) and 'iss' (issuer) claims?",
+    "options": {
+      "A": "To ensure the token was minted for this service by the trusted issuer",
+      "B": "To compress the token",
+      "C": "To make it expire faster",
+      "D": "To hide the payload"
+    },
+    "correct_answer": "A",
+    "explanation": "Checking aud/iss stops tokens meant for another service or from an untrusted issuer being accepted."
+  },
+  {
+    "id": "authiam-l3-009",
+    "topic": "JWT & Tokens",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why should you avoid putting sensitive data in a JWT payload?",
+    "options": {
+      "A": "The payload is only base64-encoded, so anyone holding the token can read it",
+      "B": "It makes the signature invalid",
+      "C": "It encrypts the data twice",
+      "D": "It prevents the token from being sent"
+    },
+    "correct_answer": "A",
+    "explanation": "A signed JWT is not encrypted; its claims are readable by anyone who has the token."
+  },
+  {
+    "id": "authiam-l3-010",
+    "topic": "OAuth & SSO",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why is the OAuth implicit flow now discouraged in favor of authorization-code + PKCE?",
+    "options": {
+      "A": "The implicit flow exposes tokens in the URL/redirect, where they can leak",
+      "B": "It is too slow",
+      "C": "It cannot use HTTPS",
+      "D": "It requires no client"
+    },
+    "correct_answer": "A",
+    "explanation": "Returning tokens in the front channel risks exposure in history/logs; code+PKCE keeps them in the back channel."
+  },
+  {
+    "id": "authiam-l3-011",
+    "topic": "OAuth & SSO",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Using a token issued for service A to call service B is an example of:",
+    "options": {
+      "A": "A confused-deputy / audience-misuse problem that aud validation prevents",
+      "B": "A padding-oracle attack",
+      "C": "A SQL injection",
+      "D": "A port scan"
+    },
+    "correct_answer": "A",
+    "explanation": "Tokens must be audience-restricted so one service cannot present another service's token."
+  },
+  {
+    "id": "authiam-l3-012",
+    "topic": "OAuth & SSO",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "What is a key security consideration of centralizing auth with SSO?",
+    "options": {
+      "A": "Compromise of the identity provider can affect every connected application",
+      "B": "It makes each app store its own passwords",
+      "C": "It disables MFA everywhere",
+      "D": "It removes the need for logging"
+    },
+    "correct_answer": "A",
+    "explanation": "SSO concentrates risk in the IdP, so it must be hardened and closely monitored."
+  },
+  {
+    "id": "authiam-l3-013",
+    "topic": "Authorization & RBAC",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "What distinguishes horizontal from vertical privilege escalation?",
+    "options": {
+      "A": "Horizontal reaches another user's data at the same level; vertical gains higher privileges",
+      "B": "Horizontal is always harmless",
+      "C": "Vertical only affects the database",
+      "D": "They are identical"
+    },
+    "correct_answer": "A",
+    "explanation": "Horizontal = same-level lateral access to others' data; vertical = elevation to admin/superuser rights."
+  },
+  {
+    "id": "authiam-l3-014",
+    "topic": "Authorization & RBAC",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why enforce authorization at both the function level and the object level?",
+    "options": {
+      "A": "You must check both 'may this role do this action' and 'does this user own this object'",
+      "B": "Function checks alone cover everything",
+      "C": "Object checks make functions unnecessary",
+      "D": "It only matters for GET requests"
+    },
+    "correct_answer": "A",
+    "explanation": "Function-level checks stop unauthorized actions; object-level checks stop reaching others' specific records."
+  },
+  {
+    "id": "authiam-l3-015",
+    "topic": "Authorization & RBAC",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "How does Attribute-Based Access Control (ABAC) differ from RBAC?",
+    "options": {
+      "A": "It decides access from attributes and policies, not just static role membership",
+      "B": "It removes the need for authentication",
+      "C": "It only works for admins",
+      "D": "It stores passwords in tokens"
+    },
+    "correct_answer": "A",
+    "explanation": "ABAC evaluates user/resource/context attributes against policies, allowing finer-grained decisions than roles alone."
+  },
+  {
+    "id": "authiam-l3-016",
+    "topic": "Authentication Basics",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why is step-up authentication used for sensitive actions?",
+    "options": {
+      "A": "It re-verifies identity (e.g. MFA) before high-risk operations even within a valid session",
+      "B": "It logs the user out permanently",
+      "C": "It disables the session cookie",
+      "D": "It replaces TLS"
+    },
+    "correct_answer": "A",
+    "explanation": "Requiring a fresh, stronger check before critical actions limits abuse of an already-open session."
+  }
+]

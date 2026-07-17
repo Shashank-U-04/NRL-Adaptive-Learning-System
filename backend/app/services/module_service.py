@@ -388,6 +388,131 @@ _TOPIC_SPECS: dict[str, dict[str, Any]] = {
             "separation, and no hard-coded secrets."
         ),
     },
+    "auth-and-iam": {
+        "difficulty": "intermediate",
+        "estimated_minutes": 18,
+        "description": "Proving identity (authentication, MFA), keeping sessions and tokens safe, and deciding what a user may do (authorization, RBAC, least privilege).",
+        "lessons": [
+            {
+                "title": "Authentication and MFA",
+                "content": (
+                    "Authentication proves who you are; authorization decides what you may do — keep them "
+                    "distinct. Passwords alone are weak, so add multi-factor authentication combining different "
+                    "categories: something you know (password), have (a hardware key or authenticator code), or "
+                    "are (biometric). App-based or hardware factors beat SMS, which is vulnerable to SIM-swapping. "
+                    "Return a generic 'invalid credentials' message to avoid revealing which accounts exist, and "
+                    "rate-limit logins to slow brute-force and password spraying. Passkeys (WebAuthn) go further: "
+                    "origin-bound public-key credentials that are phishing-resistant because a fake site can't use them."
+                ),
+                "checkpoints": [
+                    {
+                        "question": "Which combination is true multi-factor authentication?",
+                        "options": [
+                            "A password plus a one-time code from a device",
+                            "Two different passwords",
+                            "A username plus an email address",
+                            "A password typed twice",
+                        ],
+                        "answer": "A password plus a one-time code from a device",
+                        "explanation": "MFA needs factors from different categories, not two of the same kind.",
+                    }
+                ],
+            },
+            {
+                "title": "Sessions and Tokens",
+                "content": (
+                    "After login the app tracks you with a session identifier (usually a cookie) or a token. "
+                    "Protect session cookies with HttpOnly (hidden from JavaScript), Secure (HTTPS only), and "
+                    "SameSite (limits cross-site sending, blunting CSRF), and regenerate the session id on login "
+                    "to prevent fixation. JSON Web Tokens carry signed claims — but a signed JWT is not encrypted, "
+                    "so its payload is readable by anyone holding it, and a server that accepts alg: none will trust "
+                    "unsigned, forged tokens. Keep access tokens short-lived, verify the signature with a pinned "
+                    "algorithm and key, validate aud/iss/exp, and prefer httpOnly cookies over localStorage."
+                ),
+                "checkpoints": [
+                    {
+                        "question": "A server accepts a JWT whose header says 'alg': 'none'. Why is that dangerous?",
+                        "options": [
+                            "Unsigned tokens are accepted, so anyone can forge the claims",
+                            "The tokens become too large to send",
+                            "It disables HTTPS",
+                            "Nothing — it is perfectly safe",
+                        ],
+                        "answer": "Unsigned tokens are accepted, so anyone can forge the claims",
+                        "explanation": "'alg: none' means no signature to verify, so attacker-crafted tokens are trusted.",
+                    }
+                ],
+            },
+            {
+                "title": "Authorization: RBAC and Least Privilege",
+                "content": (
+                    "Authorization must be enforced on the server for every sensitive request — hiding a button in "
+                    "the UI is not a control. Role-Based Access Control assigns permissions through roles, and least "
+                    "privilege grants only what each user or service needs. Check access at two levels: function "
+                    "level ('may this role perform this action?') and object level ('does this user own this "
+                    "specific record?'). Missing the object check is an Insecure Direct Object Reference (IDOR), "
+                    "where changing an id in a request exposes someone else's data. Default to deny, so a forgotten "
+                    "rule fails closed rather than leaking access."
+                ),
+                "checkpoints": [
+                    {
+                        "question": "Changing ?id=1001 to ?id=1002 in an API returns another user's record. This is:",
+                        "options": [
+                            "Missing object-level authorization (IDOR)",
+                            "A weak password policy",
+                            "A TLS misconfiguration",
+                            "A slow database query",
+                        ],
+                        "answer": "Missing object-level authorization (IDOR)",
+                        "explanation": "The server returns the object without checking the caller is allowed to access it.",
+                    }
+                ],
+            },
+        ],
+        "lab": {
+            "title": "Name the missing JWT check",
+            "description": "Recall what a server must do with a JWT before trusting its claims.",
+            "instructions": [
+                "An API accepts JWTs whose header says alg: none and never checks them.",
+                "Type what the server must do before trusting a token (hint: it involves the signature — 'verify').",
+            ],
+            "match": "verif",
+            "expectedOutcome": "verify the signature with a pinned algorithm and key",
+            "success_message": "Correct — the server must verify the signature against an expected algorithm and key (and reject 'none'), plus validate aud/iss/exp.",
+        },
+        "quiz": [
+            {
+                "question": "Which is true multi-factor authentication?",
+                "options": ["A password plus a device one-time code", "Two passwords", "A username plus an email", "A longer password"],
+                "answer": "A password plus a device one-time code",
+                "explanation": "MFA combines factors from different categories.",
+            },
+            {
+                "question": "Which cookie attribute keeps JavaScript from reading a session cookie?",
+                "options": ["HttpOnly", "Path", "Max-Age", "Domain"],
+                "answer": "HttpOnly",
+                "explanation": "HttpOnly hides the cookie from client-side scripts, reducing XSS theft.",
+            },
+            {
+                "question": "A JWT with 'alg': 'none' is dangerous because it:",
+                "options": ["Has no signature, so claims can be forged", "Is encrypted twice", "Cannot be sent over HTTPS", "Expires instantly"],
+                "answer": "Has no signature, so claims can be forged",
+                "explanation": "Without a verified signature, a server trusts attacker-controlled claims.",
+            },
+            {
+                "question": "An IDOR vulnerability is fundamentally:",
+                "options": ["Missing object-level authorization", "A weak cipher", "A firewall rule", "A DNS error"],
+                "answer": "Missing object-level authorization",
+                "explanation": "The server fails to check the user may access the specific requested object.",
+            },
+        ],
+        "summary": (
+            "Prove identity with MFA (prefer app/hardware factors or passkeys) and generic errors plus rate "
+            "limiting; protect sessions with HttpOnly/Secure/SameSite cookies and id regeneration; treat JWTs "
+            "as readable, verify their signature with a pinned alg/key and validate claims; and enforce "
+            "server-side, deny-by-default authorization at both the function and object level."
+        ),
+    },
 }
 
 

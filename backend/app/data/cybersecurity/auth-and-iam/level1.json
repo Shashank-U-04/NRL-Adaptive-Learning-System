@@ -1,0 +1,242 @@
+[
+  {
+    "id": "authiam-l1-001",
+    "topic": "Authentication Basics",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does authentication establish?",
+    "options": {
+      "A": "Who you are (your identity)",
+      "B": "How fast the server is",
+      "C": "What color the UI uses",
+      "D": "How much disk you have"
+    },
+    "correct_answer": "A",
+    "explanation": "Authentication proves identity; authorization then decides what that identity may do."
+  },
+  {
+    "id": "authiam-l1-002",
+    "topic": "Authentication Basics",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which combination is true multi-factor authentication?",
+    "options": {
+      "A": "A password plus a one-time code from a device",
+      "B": "Two different passwords",
+      "C": "A username plus an email address",
+      "D": "A password typed twice"
+    },
+    "correct_answer": "A",
+    "explanation": "MFA combines factors from different categories (knowledge, possession, inherence)."
+  },
+  {
+    "id": "authiam-l1-003",
+    "topic": "Authentication Basics",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which is a 'possession' factor?",
+    "options": {
+      "A": "A hardware token or phone authenticator code",
+      "B": "A password",
+      "C": "A security question",
+      "D": "A username"
+    },
+    "correct_answer": "A",
+    "explanation": "Possession factors are something you have, like a token or phone."
+  },
+  {
+    "id": "authiam-l1-004",
+    "topic": "Authentication Basics",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Why require MFA in addition to a password?",
+    "options": {
+      "A": "A stolen password alone is then not enough to log in",
+      "B": "It makes passwords unnecessary",
+      "C": "It speeds up the login page",
+      "D": "It hides the login form"
+    },
+    "correct_answer": "A",
+    "explanation": "A second factor blocks attackers who only have the password."
+  },
+  {
+    "id": "authiam-l1-005",
+    "topic": "Sessions & Cookies",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "After you log in, how does a web app usually remember you across requests?",
+    "options": {
+      "A": "A session identifier, typically stored in a cookie",
+      "B": "By asking your password on every click",
+      "C": "By your screen resolution",
+      "D": "By your typing speed"
+    },
+    "correct_answer": "A",
+    "explanation": "A session ID (or token) ties subsequent requests to your authenticated session."
+  },
+  {
+    "id": "authiam-l1-006",
+    "topic": "Sessions & Cookies",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which cookie attribute stops client-side JavaScript from reading the cookie?",
+    "options": {
+      "A": "HttpOnly",
+      "B": "Path",
+      "C": "Max-Age",
+      "D": "Domain"
+    },
+    "correct_answer": "A",
+    "explanation": "HttpOnly keeps the cookie out of reach of JavaScript, reducing XSS theft."
+  },
+  {
+    "id": "authiam-l1-007",
+    "topic": "Sessions & Cookies",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which cookie attribute ensures the cookie is only sent over HTTPS?",
+    "options": {
+      "A": "Secure",
+      "B": "SameSite",
+      "C": "HttpOnly",
+      "D": "Priority"
+    },
+    "correct_answer": "A",
+    "explanation": "The Secure attribute prevents the cookie from being sent over plain HTTP."
+  },
+  {
+    "id": "authiam-l1-008",
+    "topic": "JWT & Tokens",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What is a JSON Web Token (JWT)?",
+    "options": {
+      "A": "A signed token that carries claims such as the user id",
+      "B": "A database table",
+      "C": "An encryption algorithm",
+      "D": "A type of firewall"
+    },
+    "correct_answer": "A",
+    "explanation": "A JWT encodes claims and is signed so the server can trust them."
+  },
+  {
+    "id": "authiam-l1-009",
+    "topic": "JWT & Tokens",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What proves a JWT has not been tampered with?",
+    "options": {
+      "A": "Its signature",
+      "B": "Its length",
+      "C": "Its color",
+      "D": "The user's password"
+    },
+    "correct_answer": "A",
+    "explanation": "The signature, verified with the server's key, detects any modification."
+  },
+  {
+    "id": "authiam-l1-010",
+    "topic": "JWT & Tokens",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Where is it risky to store a JWT in the browser?",
+    "options": {
+      "A": "localStorage, because JavaScript (and XSS) can read it",
+      "B": "An httpOnly cookie",
+      "C": "The server's database",
+      "D": "A hardware token"
+    },
+    "correct_answer": "A",
+    "explanation": "localStorage is readable by scripts, so XSS can steal a token kept there."
+  },
+  {
+    "id": "authiam-l1-011",
+    "topic": "OAuth & SSO",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does Single Sign-On (SSO) let a user do?",
+    "options": {
+      "A": "Log in once and access multiple applications",
+      "B": "Use one password for their bank only",
+      "C": "Disable authentication",
+      "D": "Skip MFA forever"
+    },
+    "correct_answer": "A",
+    "explanation": "SSO centralizes authentication so one login grants access to many apps."
+  },
+  {
+    "id": "authiam-l1-012",
+    "topic": "OAuth & SSO",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "OAuth 2.0 is primarily a framework for:",
+    "options": {
+      "A": "Delegated authorization — granting an app limited access on your behalf",
+      "B": "Encrypting hard drives",
+      "C": "Compressing images",
+      "D": "Scanning networks"
+    },
+    "correct_answer": "A",
+    "explanation": "OAuth lets a user grant a third-party app scoped access without sharing their password."
+  },
+  {
+    "id": "authiam-l1-013",
+    "topic": "OAuth & SSO",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "When requesting OAuth access, a client should ask for:",
+    "options": {
+      "A": "Only the scopes it actually needs",
+      "B": "Every scope available, just in case",
+      "C": "The user's raw password",
+      "D": "Admin scope by default"
+    },
+    "correct_answer": "A",
+    "explanation": "Least-privilege scopes limit what a compromised token can do."
+  },
+  {
+    "id": "authiam-l1-014",
+    "topic": "Authorization & RBAC",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does authorization decide?",
+    "options": {
+      "A": "What an authenticated user is allowed to do",
+      "B": "Who the user is",
+      "C": "How fast the page loads",
+      "D": "Which browser is used"
+    },
+    "correct_answer": "A",
+    "explanation": "Authorization governs permitted actions after identity is established."
+  },
+  {
+    "id": "authiam-l1-015",
+    "topic": "Authorization & RBAC",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "In Role-Based Access Control (RBAC), permissions are assigned via:",
+    "options": {
+      "A": "Roles",
+      "B": "Screen size",
+      "C": "IP address only",
+      "D": "Password length"
+    },
+    "correct_answer": "A",
+    "explanation": "Users get roles, and roles carry permissions, simplifying access management."
+  },
+  {
+    "id": "authiam-l1-016",
+    "topic": "Authorization & RBAC",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "The principle of least privilege means:",
+    "options": {
+      "A": "Grant only the minimum access each user or service needs",
+      "B": "Give everyone admin to avoid tickets",
+      "C": "Remove all access from everyone",
+      "D": "Trust internal users fully"
+    },
+    "correct_answer": "A",
+    "explanation": "Minimal necessary access limits the damage from mistakes or compromise."
+  }
+]

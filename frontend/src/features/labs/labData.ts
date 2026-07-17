@@ -225,6 +225,58 @@ d8578edf8458ce06fbc5bb76a58c5ca4  qwerty
       "Because the passwords were unsalted MD5, every common password has a fixed, well-known digest — admin's 0d10…e9b7 is simply MD5('letmein'), found instantly in a public lookup. No salt means identical passwords collide and one table cracks many accounts; MD5's speed means billions of guesses per second. The fix is a slow, salted, memory-hard password hash (Argon2id or bcrypt) with a unique per-user salt, never a fast general-purpose hash.",
     skills: ["Password cracking", "Weak hashing (MD5)", "Salting", "Password storage"],
   },
+  {
+    id: "jwt-alg-none",
+    kind: "analysis",
+    title: "The Token That Signs Itself",
+    category: "code-review",
+    difficulty: "medium",
+    points: 150,
+    brief:
+      "An API authenticates requests with JSON Web Tokens. During review you capture one and pass it through a JWT inspector. The header and an insecure server make this token trivially forgeable.",
+    objective:
+      "Read the decoded token, explain why it can be forged, and submit the flag hidden in its payload.",
+    artifacts: [
+      {
+        kind: "code",
+        label: "captured.jwt",
+        language: "text",
+        content:
+          "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIxMzM3IiwidXNlciI6Imd1ZXN0Iiwicm9sZSI6ImFkbWluIiwicmVjb3ZlcnkiOiJDWUJFUk9QU3thbGdfbm9uZV9tZWFuc19ub19zaWduYXR1cmV9In0.",
+      },
+      {
+        kind: "code",
+        label: "decoded (as a JWT inspector shows it)",
+        language: "json",
+        content: `HEADER:
+{
+  "alg": "none",
+  "typ": "JWT"
+}
+
+PAYLOAD:
+{
+  "sub": "1337",
+  "user": "guest",
+  "role": "admin",
+  "recovery": "CYBEROPS{alg_none_means_no_signature}"
+}
+
+SIGNATURE:
+(empty — alg is "none", so the server verifies nothing)`,
+      },
+    ],
+    hints: [
+      "Look at the header's 'alg' field. What does 'none' mean for the signature?",
+      "A JWT payload is only base64url-encoded, not encrypted — anyone with the token can read (and here, rewrite) the claims.",
+      "The flag is the 'recovery' value in the decoded payload: CYBEROPS{alg_none_means_no_signature}.",
+    ],
+    flag: "CYBEROPS{alg_none_means_no_signature}",
+    flagFormat: "CYBEROPS{...}",
+    explanation:
+      "The header says alg: none, so there is no signature to verify — a server that accepts it will trust any claims an attacker writes, including role: admin. Worse, the payload is only base64url-encoded (not encrypted), so its contents are fully readable. Fixes: reject 'none' and pin the expected algorithm/key server-side (never trust the token's declared alg, which also blocks RS256→HS256 confusion), verify the signature, validate aud/iss/exp, and never put secrets in a JWT payload.",
+    skills: ["JWT security", "alg:none / algorithm confusion", "Token forgery", "Secure code review"],
+  },
 
   // ── Terminal archetype ──────────────────────────────────────────────
   {
