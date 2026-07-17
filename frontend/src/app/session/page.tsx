@@ -39,7 +39,7 @@ interface SessionSummaryData {
 const TOPICS = [
   { id: "web-security",     name: "Web Security",         icon: Shield,   color: "#10B981", subtitle: "OWASP, XSS, CSRF, SQLi",               available: true  },
   { id: "network-security", name: "Network Security",     icon: Network,  color: "#6366F1", subtitle: "TLS, segmentation, firewalls",         available: true  },
-  { id: "cryptography",     name: "Cryptography",         icon: Lock,     color: "#8B5CF6", subtitle: "Ciphers, hashing & keys",              available: false },
+  { id: "cryptography",     name: "Cryptography",         icon: Lock,     color: "#8B5CF6", subtitle: "Ciphers, hashing & keys",              available: true  },
   { id: "auth-and-iam",     name: "Authentication & IAM", icon: KeyRound, color: "#F59E0B", subtitle: "MFA, SSO, OAuth, JWTs",                available: false },
   { id: "secure-coding",    name: "Secure Coding",        icon: Code2,    color: "#F43F5E", subtitle: "Input validation, deps, secrets",      available: false },
 ] as const;

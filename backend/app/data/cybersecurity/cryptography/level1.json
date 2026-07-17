@@ -1,0 +1,242 @@
+[
+  {
+    "id": "crypto-l1-001",
+    "topic": "Hashing & Integrity",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What is a cryptographic hash function?",
+    "options": {
+      "A": "A one-way function that maps data to a fixed-size digest",
+      "B": "A way to encrypt and later decrypt data",
+      "C": "A method to compress files losslessly",
+      "D": "A random number generator"
+    },
+    "correct_answer": "A",
+    "explanation": "A hash maps any input to a fixed-length digest and is designed to be infeasible to reverse."
+  },
+  {
+    "id": "crypto-l1-002",
+    "topic": "Hashing & Integrity",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which of these is a hashing algorithm?",
+    "options": {
+      "A": "SHA-256",
+      "B": "AES",
+      "C": "RSA",
+      "D": "TLS"
+    },
+    "correct_answer": "A",
+    "explanation": "SHA-256 is a hash function; AES/RSA are ciphers and TLS is a protocol."
+  },
+  {
+    "id": "crypto-l1-003",
+    "topic": "Hashing & Integrity",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Can a well-designed hash be reversed to recover its input?",
+    "options": {
+      "A": "No — it is designed to be one-way",
+      "B": "Yes — with the right key",
+      "C": "Yes — always, instantly",
+      "D": "Only on weekends"
+    },
+    "correct_answer": "A",
+    "explanation": "Cryptographic hashes are one-way; you cannot feasibly derive the input from the digest."
+  },
+  {
+    "id": "crypto-l1-004",
+    "topic": "Hashing & Integrity",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "How does a hash help verify data integrity?",
+    "options": {
+      "A": "If the data changes, its hash changes, revealing tampering",
+      "B": "It encrypts the data so no one can change it",
+      "C": "It compresses the data to save space",
+      "D": "It hides the data behind a password"
+    },
+    "correct_answer": "A",
+    "explanation": "Comparing hashes before and after transfer detects any modification."
+  },
+  {
+    "id": "crypto-l1-005",
+    "topic": "Symmetric Encryption",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Symmetric encryption uses which keys?",
+    "options": {
+      "A": "The same secret key to encrypt and decrypt",
+      "B": "A public key to encrypt and a private key to decrypt",
+      "C": "No keys at all",
+      "D": "A different key for every byte"
+    },
+    "correct_answer": "A",
+    "explanation": "Symmetric ciphers share one secret key for both operations."
+  },
+  {
+    "id": "crypto-l1-006",
+    "topic": "Symmetric Encryption",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which is a symmetric cipher?",
+    "options": {
+      "A": "AES",
+      "B": "RSA",
+      "C": "SHA-256",
+      "D": "ECDSA"
+    },
+    "correct_answer": "A",
+    "explanation": "AES is a symmetric block cipher; RSA/ECDSA are asymmetric and SHA-256 is a hash."
+  },
+  {
+    "id": "crypto-l1-007",
+    "topic": "Symmetric Encryption",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What is the main practical challenge of symmetric encryption?",
+    "options": {
+      "A": "Securely sharing the secret key with the other party",
+      "B": "It cannot encrypt text",
+      "C": "It is always slower than asymmetric",
+      "D": "It needs no key"
+    },
+    "correct_answer": "A",
+    "explanation": "Both sides must hold the same secret, so distributing it safely is the hard part."
+  },
+  {
+    "id": "crypto-l1-008",
+    "topic": "Asymmetric & Key Exchange",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Asymmetric encryption is based on:",
+    "options": {
+      "A": "A public/private key pair",
+      "B": "One shared password",
+      "C": "No keys",
+      "D": "A single symmetric key"
+    },
+    "correct_answer": "A",
+    "explanation": "Asymmetric crypto uses a mathematically linked public and private key."
+  },
+  {
+    "id": "crypto-l1-009",
+    "topic": "Asymmetric & Key Exchange",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "To send someone an encrypted message with asymmetric crypto, you encrypt with their:",
+    "options": {
+      "A": "Public key",
+      "B": "Private key",
+      "C": "Password",
+      "D": "Email address"
+    },
+    "correct_answer": "A",
+    "explanation": "You encrypt with the recipient's public key; only their private key can decrypt it."
+  },
+  {
+    "id": "crypto-l1-010",
+    "topic": "Asymmetric & Key Exchange",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Which is an asymmetric algorithm?",
+    "options": {
+      "A": "RSA",
+      "B": "AES",
+      "C": "MD5",
+      "D": "SHA-1"
+    },
+    "correct_answer": "A",
+    "explanation": "RSA is asymmetric; AES is symmetric and MD5/SHA-1 are hashes."
+  },
+  {
+    "id": "crypto-l1-011",
+    "topic": "Password Storage",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "How should user passwords be stored?",
+    "options": {
+      "A": "As a salted hash produced by a slow password-hashing algorithm",
+      "B": "In plain text for easy recovery",
+      "C": "Base64-encoded",
+      "D": "Encrypted with a hard-coded key"
+    },
+    "correct_answer": "A",
+    "explanation": "Slow, salted password hashes (bcrypt/Argon2) resist cracking even if the database leaks."
+  },
+  {
+    "id": "crypto-l1-012",
+    "topic": "Password Storage",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Why is storing passwords in plain text dangerous?",
+    "options": {
+      "A": "A single breach exposes every user's password directly",
+      "B": "It makes logins slower",
+      "C": "It uses too much disk space",
+      "D": "It breaks the website's CSS"
+    },
+    "correct_answer": "A",
+    "explanation": "Plaintext storage means an attacker who reads the database instantly has all credentials."
+  },
+  {
+    "id": "crypto-l1-013",
+    "topic": "Password Storage",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "What does adding a salt to a password hash accomplish?",
+    "options": {
+      "A": "Makes identical passwords hash differently, defeating precomputed tables",
+      "B": "Encrypts the password reversibly",
+      "C": "Shortens the hash",
+      "D": "Removes the need to hash"
+    },
+    "correct_answer": "A",
+    "explanation": "A unique salt per user means the same password yields different hashes, blocking rainbow tables."
+  },
+  {
+    "id": "crypto-l1-014",
+    "topic": "Key Management & Randomness",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Where should secret keys NOT be kept?",
+    "options": {
+      "A": "Hard-coded in source code",
+      "B": "In a dedicated secret manager",
+      "C": "In an environment variable injected at runtime",
+      "D": "In a hardware security module"
+    },
+    "correct_answer": "A",
+    "explanation": "Hard-coded keys leak through source control and binaries; use a secret manager or KMS/HSM."
+  },
+  {
+    "id": "crypto-l1-015",
+    "topic": "Key Management & Randomness",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "Where should cryptographic randomness (keys, tokens) come from?",
+    "options": {
+      "A": "A cryptographically secure random number generator",
+      "B": "The current timestamp",
+      "C": "A fixed number chosen by the developer",
+      "D": "The user's name"
+    },
+    "correct_answer": "A",
+    "explanation": "Secure keys and tokens require a CSPRNG; predictable sources can be guessed."
+  },
+  {
+    "id": "crypto-l1-016",
+    "topic": "Key Management & Randomness",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "question": "If a private key is accidentally exposed, the correct response is to:",
+    "options": {
+      "A": "Rotate it — generate a new key and revoke the old one",
+      "B": "Keep using it to avoid downtime",
+      "C": "Email it to the team",
+      "D": "Rename the file"
+    },
+    "correct_answer": "A",
+    "explanation": "An exposed key must be treated as compromised: rotate and revoke immediately."
+  }
+]

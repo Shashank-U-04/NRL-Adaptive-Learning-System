@@ -263,6 +263,131 @@ _TOPIC_SPECS: dict[str, dict[str, Any]] = {
             "TLS defeats eavesdropping even when an attacker reaches a man-in-the-middle position."
         ),
     },
+    "cryptography": {
+        "difficulty": "intermediate",
+        "estimated_minutes": 20,
+        "description": "Hashing, symmetric and asymmetric encryption, safe password storage, and key management — what each primitive guarantees and how it is misused.",
+        "lessons": [
+            {
+                "title": "Hashing and Integrity",
+                "content": (
+                    "A cryptographic hash maps any input to a fixed-size digest and is one-way: you cannot "
+                    "feasibly reverse it. Hashes verify integrity — if data changes, its digest changes — but "
+                    "they are not encryption and carry no secret by themselves. Two properties matter: "
+                    "collision resistance (hard to find two inputs with the same digest) and preimage resistance. "
+                    "MD5 and SHA-1 are broken for security use because practical collisions exist; prefer SHA-256 "
+                    "or better. To authenticate a message with a shared secret, use HMAC rather than a home-made "
+                    "hash(secret || message), which is vulnerable to length-extension."
+                ),
+                "checkpoints": [
+                    {
+                        "question": "Why is MD5 unsuitable for security-sensitive integrity or signatures today?",
+                        "options": [
+                            "Practical collision attacks make it broken",
+                            "It produces digests that are too long",
+                            "It cannot process binary data",
+                            "It requires a private key",
+                        ],
+                        "answer": "Practical collision attacks make it broken",
+                        "explanation": "Cheap MD5 collisions undermine any guarantee that relies on collision resistance.",
+                    }
+                ],
+            },
+            {
+                "title": "Symmetric and Asymmetric Encryption",
+                "content": (
+                    "Symmetric ciphers like AES use one shared secret key to encrypt and decrypt — fast, but you "
+                    "must distribute the key safely. Use authenticated modes (AES-GCM) and never reuse a nonce "
+                    "under the same key; avoid ECB, which leaks patterns. Asymmetric crypto (RSA, elliptic curve) "
+                    "uses a public/private key pair: encrypt to someone with their public key, and they decrypt "
+                    "with their private key; sign with a private key, verify with the public key. Diffie-Hellman "
+                    "lets two parties agree on a shared secret over an insecure channel. Real systems (like TLS) "
+                    "combine both: asymmetric to exchange a key, symmetric to move the data."
+                ),
+                "checkpoints": [
+                    {
+                        "question": "To send someone an encrypted message with asymmetric crypto, you encrypt with their:",
+                        "options": [
+                            "Public key",
+                            "Private key",
+                            "Password",
+                            "Session cookie",
+                        ],
+                        "answer": "Public key",
+                        "explanation": "Only the matching private key, held by the recipient, can decrypt it.",
+                    }
+                ],
+            },
+            {
+                "title": "Storing Passwords and Managing Keys",
+                "content": (
+                    "Never store passwords in plaintext or with a fast hash. Use a slow, memory-hard password "
+                    "hashing algorithm (Argon2id or bcrypt) with a unique per-user salt, so identical passwords "
+                    "hash differently and one lookup table cannot crack many accounts. A pepper — a secret kept "
+                    "outside the database — adds defense in depth. For keys: generate them from a cryptographically "
+                    "secure RNG, never hard-code secrets in source, rotate keys periodically and immediately if "
+                    "one leaks, and use separate keys for separate purposes. Hardware Security Modules keep keys "
+                    "from ever leaving the device."
+                ),
+                "checkpoints": [
+                    {
+                        "question": "What most improves password storage against offline cracking?",
+                        "options": [
+                            "A unique salt plus a slow hash like Argon2 or bcrypt",
+                            "Encoding the password with base64",
+                            "A single fast SHA-256 with no salt",
+                            "Storing the password in a cookie",
+                        ],
+                        "answer": "A unique salt plus a slow hash like Argon2 or bcrypt",
+                        "explanation": "Salting defeats precomputed tables; a slow KDF makes brute force expensive.",
+                    }
+                ],
+            },
+        ],
+        "lab": {
+            "title": "Name the safe way to store passwords",
+            "description": "Recall what turns a stolen password database from a disaster into merely a nuisance.",
+            "instructions": [
+                "An app stores passwords as unsalted MD5, so common ones are cracked instantly.",
+                "Type what you should add so identical passwords don't share a hash and offline cracking is slow (hint: think 'salt').",
+            ],
+            "match": "salt",
+            "expectedOutcome": "a unique salt with a slow hash (Argon2/bcrypt)",
+            "success_message": "Correct — a unique per-user salt plus a slow, memory-hard hash (Argon2id/bcrypt) is the standard for password storage.",
+        },
+        "quiz": [
+            {
+                "question": "Which primitive is one-way (cannot be reversed)?",
+                "options": ["SHA-256 hashing", "AES encryption", "RSA encryption", "Diffie-Hellman"],
+                "answer": "SHA-256 hashing",
+                "explanation": "Hashes are one-way; the others are reversible or key-agreement schemes.",
+            },
+            {
+                "question": "Which is an appropriate password-hashing algorithm?",
+                "options": ["Argon2 or bcrypt", "MD5", "SHA-1", "Base64"],
+                "answer": "Argon2 or bcrypt",
+                "explanation": "Password storage needs a slow, salted KDF, not a fast hash or an encoding.",
+            },
+            {
+                "question": "You verify a person's digital signature using their:",
+                "options": ["Public key", "Private key", "Password", "Salt"],
+                "answer": "Public key",
+                "explanation": "Signatures are made with the private key and verified with the public key.",
+            },
+            {
+                "question": "Reusing a nonce with AES-GCM under the same key is dangerous because it:",
+                "options": ["Can leak plaintext and allow forgery", "Makes the ciphertext shorter", "Rotates the key safely", "Does nothing"],
+                "answer": "Can leak plaintext and allow forgery",
+                "explanation": "GCM security collapses under nonce reuse — both confidentiality and authentication fail.",
+            },
+        ],
+        "summary": (
+            "Hashes verify integrity (use SHA-256+, HMAC for keyed auth); symmetric AES-GCM moves data fast "
+            "with a shared key while asymmetric crypto handles key exchange and signatures. Store passwords "
+            "with a unique salt and a slow hash (Argon2id/bcrypt), and manage keys with a CSPRNG, rotation, "
+            "separation, and no hard-coded secrets."
+        ),
+    },
 }
 
 

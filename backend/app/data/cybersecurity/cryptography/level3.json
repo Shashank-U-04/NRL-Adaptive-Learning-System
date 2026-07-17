@@ -1,0 +1,242 @@
+[
+  {
+    "id": "crypto-l3-001",
+    "topic": "Hashing & Integrity",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why is a fast hash like SHA-256 still wrong for storing passwords?",
+    "options": {
+      "A": "Its speed lets attackers try billions of guesses per second; a slow KDF is needed",
+      "B": "It produces collisions constantly",
+      "C": "It cannot be salted",
+      "D": "It is reversible"
+    },
+    "correct_answer": "A",
+    "explanation": "General-purpose hashes are too fast for passwords; use a slow, memory-hard KDF (bcrypt/scrypt/Argon2)."
+  },
+  {
+    "id": "crypto-l3-002",
+    "topic": "Hashing & Integrity",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "A length-extension attack is a risk when you build a MAC as:",
+    "options": {
+      "A": "hash(secret || message) with MD5/SHA-2",
+      "B": "HMAC(secret, message)",
+      "C": "A random token",
+      "D": "AES-GCM encryption"
+    },
+    "correct_answer": "A",
+    "explanation": "Naive secret-prefix MACs over Merkle-Damgard hashes are length-extendable; use HMAC instead."
+  },
+  {
+    "id": "crypto-l3-003",
+    "topic": "Hashing & Integrity",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why should SHA-1 be avoided for signatures and certificates?",
+    "options": {
+      "A": "Practical collision attacks (e.g. SHAttered) undermine its security",
+      "B": "It is slower than MD5",
+      "C": "It cannot hash binary data",
+      "D": "It needs a private key"
+    },
+    "correct_answer": "A",
+    "explanation": "SHA-1 collisions have been demonstrated, so modern use requires SHA-256 or better."
+  },
+  {
+    "id": "crypto-l3-004",
+    "topic": "Symmetric Encryption",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why is reusing a nonce with AES-GCM under the same key catastrophic?",
+    "options": {
+      "A": "It leaks the XOR of plaintexts and enables authentication forgery",
+      "B": "It only slightly weakens the MAC",
+      "C": "It rotates the key",
+      "D": "Nothing happens"
+    },
+    "correct_answer": "A",
+    "explanation": "GCM's security collapses under nonce reuse: confidentiality and the authentication tag both fail."
+  },
+  {
+    "id": "crypto-l3-005",
+    "topic": "Symmetric Encryption",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "A padding-oracle attack typically targets:",
+    "options": {
+      "A": "CBC mode when padding-validity errors are observable to the attacker",
+      "B": "AES-GCM with a fresh nonce",
+      "C": "SHA-256 hashing",
+      "D": "A CSPRNG"
+    },
+    "correct_answer": "A",
+    "explanation": "Leaking whether CBC padding is valid lets an attacker decrypt ciphertext byte by byte."
+  },
+  {
+    "id": "crypto-l3-006",
+    "topic": "Symmetric Encryption",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why is authenticated encryption preferred over hand-rolled encrypt-then-MAC constructions?",
+    "options": {
+      "A": "It bundles confidentiality and integrity with fewer ways to misuse",
+      "B": "It avoids using any key",
+      "C": "It is always faster on every platform",
+      "D": "It removes the need for a nonce"
+    },
+    "correct_answer": "A",
+    "explanation": "AEAD primitives reduce the many subtle mistakes possible when composing encryption and MACs by hand."
+  },
+  {
+    "id": "crypto-l3-007",
+    "topic": "Asymmetric & Key Exchange",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why is textbook (unpadded) RSA insecure in practice?",
+    "options": {
+      "A": "It is deterministic and malleable; secure use needs OAEP/PSS padding",
+      "B": "Its keys are too short by definition",
+      "C": "It cannot sign data",
+      "D": "It requires a symmetric key first"
+    },
+    "correct_answer": "A",
+    "explanation": "Raw RSA leaks equality and is malleable; proper padding schemes (OAEP for encryption, PSS for signatures) are required."
+  },
+  {
+    "id": "crypto-l3-008",
+    "topic": "Asymmetric & Key Exchange",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Forward secrecy in a protocol requires:",
+    "options": {
+      "A": "Ephemeral key exchange so past sessions survive later key compromise",
+      "B": "Reusing one static key for all sessions",
+      "C": "Disabling certificate checks",
+      "D": "Storing session keys in the certificate"
+    },
+    "correct_answer": "A",
+    "explanation": "Ephemeral (EC)DHE keys per session mean a leaked long-term key can't decrypt recorded traffic."
+  },
+  {
+    "id": "crypto-l3-009",
+    "topic": "Asymmetric & Key Exchange",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "The trust in a TLS certificate ultimately rests on:",
+    "options": {
+      "A": "A signature chain up to a trusted certificate authority (root)",
+      "B": "The length of the domain name",
+      "C": "The server's uptime",
+      "D": "The client's password"
+    },
+    "correct_answer": "A",
+    "explanation": "Certificate validation follows the chain of signatures to a trusted root CA."
+  },
+  {
+    "id": "crypto-l3-010",
+    "topic": "Password Storage",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Argon2id is favored partly because it resists:",
+    "options": {
+      "A": "Both GPU-based cracking and certain side-channel/time-memory tradeoffs",
+      "B": "Only network attacks",
+      "C": "SQL injection",
+      "D": "TLS downgrade"
+    },
+    "correct_answer": "A",
+    "explanation": "Memory-hard Argon2id raises the cost of parallel GPU attacks and blends data-independent and dependent access."
+  },
+  {
+    "id": "crypto-l3-011",
+    "topic": "Password Storage",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "How should a password-hash work factor (cost) be chosen?",
+    "options": {
+      "A": "As high as your latency/hardware budget tolerates, reviewed over time",
+      "B": "As low as possible for speed",
+      "C": "A fixed value that never changes",
+      "D": "Zero, to avoid CPU use"
+    },
+    "correct_answer": "A",
+    "explanation": "Tune cost to be expensive for attackers yet acceptable for legitimate logins, and raise it as hardware improves."
+  },
+  {
+    "id": "crypto-l3-012",
+    "topic": "Password Storage",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Credential stuffing is best mitigated by:",
+    "options": {
+      "A": "MFA, breached-password checks, and rate limiting — not hashing alone",
+      "B": "Switching from bcrypt to MD5",
+      "C": "Removing salts",
+      "D": "Logging full passwords"
+    },
+    "correct_answer": "A",
+    "explanation": "Stuffing reuses valid passwords from other breaches, so defenses beyond storage (MFA, throttling) are needed."
+  },
+  {
+    "id": "crypto-l3-013",
+    "topic": "Key Management & Randomness",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "What does a Hardware Security Module (HSM) primarily provide?",
+    "options": {
+      "A": "Tamper-resistant key storage and operations where keys never leave the device",
+      "B": "Faster hashing in software",
+      "C": "A replacement for TLS",
+      "D": "Automatic password resets"
+    },
+    "correct_answer": "A",
+    "explanation": "An HSM performs crypto operations internally so private keys are never exposed to the host."
+  },
+  {
+    "id": "crypto-l3-014",
+    "topic": "Key Management & Randomness",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why is a language's default Math.random() unsafe for security tokens?",
+    "options": {
+      "A": "It is not cryptographically secure and its output can be predicted",
+      "B": "It is too slow to call",
+      "C": "It always returns zero",
+      "D": "It requires a private key"
+    },
+    "correct_answer": "A",
+    "explanation": "Non-cryptographic PRNGs are predictable; use a CSPRNG for tokens, keys, and IVs."
+  },
+  {
+    "id": "crypto-l3-015",
+    "topic": "Key Management & Randomness",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "The key-separation principle says you should:",
+    "options": {
+      "A": "Use distinct keys for distinct purposes rather than reusing one key everywhere",
+      "B": "Share one key across encryption, signing, and MAC",
+      "C": "Never rotate keys",
+      "D": "Store all keys in one plaintext file"
+    },
+    "correct_answer": "A",
+    "explanation": "Reusing a key across purposes can create cross-protocol attacks; separate keys per function."
+  },
+  {
+    "id": "crypto-l3-016",
+    "topic": "Password Storage",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "question": "Why layer a secret pepper with slow salted hashing?",
+    "options": {
+      "A": "Defense in depth: if the database leaks but the pepper does not, hashes stay hard to crack",
+      "B": "It replaces the need for a salt",
+      "C": "It makes hashing reversible",
+      "D": "It speeds up verification"
+    },
+    "correct_answer": "A",
+    "explanation": "A pepper stored outside the DB adds a secret an attacker with only the database still lacks."
+  }
+]

@@ -181,6 +181,50 @@ username=jordan.p&password=Sunshine2019!`,
       "198.51.100.66 connected to thirteen different ports on 10.0.8.5 within ~5 seconds — a textbook port sweep, most of it dropped by the firewall's default-deny rules. The other IPs made single, established web connections (normal). In response you'd rate-limit or block the source, confirm nothing on 80/443 was successfully abused, and make sure only intended ports are reachable. This is why IDS alerting on many-ports-from-one-host and a default-deny firewall matter.",
     skills: ["Log analysis", "Port-scan detection", "IDS/IPS", "Firewall policy"],
   },
+  {
+    id: "weak-md5-hashes",
+    kind: "analysis",
+    title: "Crack the Weak Hash",
+    category: "cryptography",
+    difficulty: "medium",
+    points: 150,
+    brief:
+      "A breach dumped an app's users table. Passwords were stored as unsalted MD5 — a fast, broken choice that makes common passwords trivially reversible with a public lookup table.",
+    objective:
+      "Recover the admin account's password by matching its MD5 hash against the provided lookup table. Submit the plaintext as the flag.",
+    artifacts: [
+      {
+        kind: "code",
+        label: "users_dump.sql",
+        language: "sql",
+        content: `-- Recovered from the breached 'users' table (passwords are unsalted MD5)
+INSERT INTO users (username, md5_password) VALUES
+  ('bob',   '5f4dcc3b5aa765d61d8327deb882cf99'),
+  ('carol', 'e10adc3949ba59abbe56e057f20f883e'),
+  ('admin', '0d107d09f5bbe40cade3de5c71e9e9b7'),
+  ('dave',  'd8578edf8458ce06fbc5bb76a58c5ca4');`,
+      },
+      {
+        kind: "log",
+        label: "known-md5.txt (public lookup of common passwords)",
+        content: `5f4dcc3b5aa765d61d8327deb882cf99  password
+e10adc3949ba59abbe56e057f20f883e  123456
+d8578edf8458ce06fbc5bb76a58c5ca4  qwerty
+0d107d09f5bbe40cade3de5c71e9e9b7  letmein
+25f9e794323b453885f5181f1b624d0b  123456789`,
+      },
+    ],
+    hints: [
+      "The passwords are unsalted MD5, so identical passwords share the same hash — and common ones are already in public tables.",
+      "Copy the admin row's hash and search for it in known-md5.txt.",
+      "admin's hash 0d107d09f5bbe40cade3de5c71e9e9b7 maps to 'letmein'. Wrap it in the flag format.",
+    ],
+    flag: "CYBEROPS{letmein}",
+    flagFormat: "CYBEROPS{the_password}",
+    explanation:
+      "Because the passwords were unsalted MD5, every common password has a fixed, well-known digest — admin's 0d10…e9b7 is simply MD5('letmein'), found instantly in a public lookup. No salt means identical passwords collide and one table cracks many accounts; MD5's speed means billions of guesses per second. The fix is a slow, salted, memory-hard password hash (Argon2id or bcrypt) with a unique per-user salt, never a fast general-purpose hash.",
+    skills: ["Password cracking", "Weak hashing (MD5)", "Salting", "Password storage"],
+  },
 
   // ── Terminal archetype ──────────────────────────────────────────────
   {

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "crypto-l2-001",
+    "topic": "Hashing & Integrity",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why is MD5 unsuitable for security-sensitive use today?",
+    "options": {
+      "A": "Practical collision attacks make it broken for integrity/signatures",
+      "B": "It produces digests that are too long",
+      "C": "It cannot process text",
+      "D": "It requires a private key"
+    },
+    "correct_answer": "A",
+    "explanation": "MD5 collisions can be generated cheaply, so it must not be used where collision resistance matters."
+  },
+  {
+    "id": "crypto-l2-002",
+    "topic": "Hashing & Integrity",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What is a hash collision?",
+    "options": {
+      "A": "Two different inputs producing the same digest",
+      "B": "A hash that is too short",
+      "C": "A key that decrypts two messages",
+      "D": "A password that expires"
+    },
+    "correct_answer": "A",
+    "explanation": "A collision is when distinct inputs map to the same hash, breaking integrity guarantees."
+  },
+  {
+    "id": "crypto-l2-003",
+    "topic": "Hashing & Integrity",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What does an HMAC provide that a bare hash does not?",
+    "options": {
+      "A": "Message authentication using a secret key",
+      "B": "Reversible encryption",
+      "C": "Faster hashing",
+      "D": "Automatic key exchange"
+    },
+    "correct_answer": "A",
+    "explanation": "HMAC combines a secret key with a hash to authenticate a message, not just checksum it."
+  },
+  {
+    "id": "crypto-l2-004",
+    "topic": "Symmetric Encryption",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why is ECB mode insecure for most data?",
+    "options": {
+      "A": "Identical plaintext blocks yield identical ciphertext, leaking structure",
+      "B": "It uses too many keys",
+      "C": "It cannot encrypt binary data",
+      "D": "It is slower than all other modes"
+    },
+    "correct_answer": "A",
+    "explanation": "ECB reveals patterns (the classic 'ECB penguin') because equal blocks encrypt identically."
+  },
+  {
+    "id": "crypto-l2-005",
+    "topic": "Symmetric Encryption",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What role does an IV/nonce play in modes like CBC or CTR?",
+    "options": {
+      "A": "It makes the same plaintext encrypt differently each time",
+      "B": "It replaces the key",
+      "C": "It compresses the ciphertext",
+      "D": "It stores the password"
+    },
+    "correct_answer": "A",
+    "explanation": "A unique IV/nonce randomizes encryption so repeated plaintexts don't produce repeated ciphertexts."
+  },
+  {
+    "id": "crypto-l2-006",
+    "topic": "Symmetric Encryption",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What does an AEAD mode such as AES-GCM add over plain encryption?",
+    "options": {
+      "A": "Built-in integrity/authentication of the ciphertext",
+      "B": "A public/private key pair",
+      "C": "Automatic password hashing",
+      "D": "Lossless compression"
+    },
+    "correct_answer": "A",
+    "explanation": "Authenticated encryption detects tampering in addition to providing confidentiality."
+  },
+  {
+    "id": "crypto-l2-007",
+    "topic": "Asymmetric & Key Exchange",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What does a digital signature provide?",
+    "options": {
+      "A": "Authenticity and integrity — proof of who sent it and that it is unchanged",
+      "B": "Confidentiality only",
+      "C": "Faster key exchange",
+      "D": "A shared secret key"
+    },
+    "correct_answer": "A",
+    "explanation": "A signature binds a message to the signer and detects modification."
+  },
+  {
+    "id": "crypto-l2-008",
+    "topic": "Asymmetric & Key Exchange",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "You verify someone's digital signature using their:",
+    "options": {
+      "A": "Public key",
+      "B": "Private key",
+      "C": "Password",
+      "D": "Session cookie"
+    },
+    "correct_answer": "A",
+    "explanation": "Signatures are created with the private key and verified with the matching public key."
+  },
+  {
+    "id": "crypto-l2-009",
+    "topic": "Asymmetric & Key Exchange",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What is Diffie-Hellman used for?",
+    "options": {
+      "A": "Agreeing on a shared secret over an insecure channel",
+      "B": "Hashing passwords",
+      "C": "Compressing files",
+      "D": "Storing keys in hardware"
+    },
+    "correct_answer": "A",
+    "explanation": "DH lets two parties derive a shared secret without transmitting it directly."
+  },
+  {
+    "id": "crypto-l2-010",
+    "topic": "Password Storage",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Which is an appropriate password-hashing algorithm?",
+    "options": {
+      "A": "bcrypt or Argon2",
+      "B": "MD5",
+      "C": "SHA-1",
+      "D": "Base64"
+    },
+    "correct_answer": "A",
+    "explanation": "Password hashing needs a deliberately slow, salted KDF like bcrypt, scrypt, or Argon2."
+  },
+  {
+    "id": "crypto-l2-011",
+    "topic": "Password Storage",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why must a password-hashing algorithm be intentionally slow?",
+    "options": {
+      "A": "To make large-scale offline guessing expensive",
+      "B": "To reduce server memory",
+      "C": "To speed up logins",
+      "D": "To shorten the hash"
+    },
+    "correct_answer": "A",
+    "explanation": "A high work factor limits how many guesses an attacker can try per second."
+  },
+  {
+    "id": "crypto-l2-012",
+    "topic": "Password Storage",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why give each password a unique salt?",
+    "options": {
+      "A": "So one precomputed table cannot crack many accounts at once",
+      "B": "To make all hashes identical",
+      "C": "To avoid using a hash at all",
+      "D": "To store the password reversibly"
+    },
+    "correct_answer": "A",
+    "explanation": "Unique salts force an attacker to attack each hash separately, defeating rainbow tables."
+  },
+  {
+    "id": "crypto-l2-013",
+    "topic": "Key Management & Randomness",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "How does a 'pepper' differ from a salt?",
+    "options": {
+      "A": "A pepper is a secret stored separately from the database",
+      "B": "A pepper is stored next to each hash",
+      "C": "A pepper replaces the hash function",
+      "D": "There is no difference"
+    },
+    "correct_answer": "A",
+    "explanation": "A salt is stored with the hash; a pepper is a secret kept elsewhere (e.g. app config/HSM) for defense in depth."
+  },
+  {
+    "id": "crypto-l2-014",
+    "topic": "Key Management & Randomness",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What is the main benefit of periodic key rotation?",
+    "options": {
+      "A": "It limits the damage and exposure window if a key is compromised",
+      "B": "It makes encryption faster",
+      "C": "It removes the need for randomness",
+      "D": "It lets you reuse nonces safely"
+    },
+    "correct_answer": "A",
+    "explanation": "Rotating keys bounds how much data a single compromised key can expose."
+  },
+  {
+    "id": "crypto-l2-015",
+    "topic": "Key Management & Randomness",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "Why must you never reuse a nonce with a stream cipher or AES-GCM under the same key?",
+    "options": {
+      "A": "Reuse can leak plaintext and break authentication",
+      "B": "It makes the ciphertext longer",
+      "C": "It rotates the key automatically",
+      "D": "Nothing happens"
+    },
+    "correct_answer": "A",
+    "explanation": "Keystream/nonce reuse exposes XOR of plaintexts and can enable forgery."
+  },
+  {
+    "id": "crypto-l2-016",
+    "topic": "Key Management & Randomness",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "question": "What should you do with secrets in a code repository?",
+    "options": {
+      "A": "Keep them out entirely (use env/secret manager) and rotate any that leaked",
+      "B": "Commit them so the team can find them",
+      "C": "Base64-encode them and commit",
+      "D": "Store them in comments"
+    },
+    "correct_answer": "A",
+    "explanation": "Secrets don't belong in source; if one is committed, treat it as compromised and rotate it."
+  }
+]
